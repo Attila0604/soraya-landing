@@ -319,6 +319,10 @@
   .hero .wert{max-width:42ch; margin:-20px auto 28px; color:var(--mist-dim); font-size:clamp(14.5px,1.5vw,16px); line-height:1.55}
   /* Gratis-Vorschau als echter Knopf statt kleinem Textlink */
   .hero-horo{margin:20px auto 4px; max-width:360px}
+  .jahr-hinweis{margin:14px auto 0; max-width:40ch; font-size:14px; color:var(--mist-dim); line-height:1.5}
+  .jahr-hinweis .neu{display:inline-block; margin-right:6px; padding:1px 8px; border:1px solid var(--line); border-radius:999px;
+    font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
+  .jahr-hinweis a{color:var(--gold-soft); white-space:nowrap}
   .hh-titel{margin:0 0 10px; font-size:14px; letter-spacing:.02em; color:var(--champagne, #E7D3A1)}
   .hh-zeichen{display:grid; grid-template-columns:repeat(6, 1fr); gap:8px}
   .hh-zeichen button{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center;
@@ -1202,6 +1206,7 @@
     </div>
 
     <a class="gold-btn hero-test" id="tryLink" href="#probieren" data-t="try.link">✦ Ingyenes teszt: a Nap- és Hold-jegyed</a>
+    <p class="jahr-hinweis" data-t="jahr.hinweis"><span class="neu">Új</span> A 2027. évre szóló horoszkópod – ingyen, PDF-ben is. <a href="https://app.sorayaluxuryastroguide.com/?lang=hu">Kérem ›</a></p>
     <div class="hero-horo" id="heroHoro">
       <p class="hh-titel" data-t="hh.titel">A mai horoszkópod – koppints a jegyedre</p>
       <div class="hh-zeichen" id="hhZeichen" role="group" aria-label="Csillagjegyek" data-t-aria="hh.aria"></div>
@@ -1506,6 +1511,7 @@
   (function(){
     var L = {
       en: {
+        "jahr.hinweis": "<span class=\"neu\">New</span> Your 2027 yearly horoscope – free, also as a PDF. <a href=\"https://app.sorayaluxuryastroguide.com/\">Get it now ›</a>",
         "title": "Soraya — Horoscope & Birth Chart | Luxury Astro Guide",
         "mehr.auf": "Read more", "mehr.zu": "Show less",
         "h1.zusatz": " – your personal horoscope and birth chart", "hh.titel": "Your horoscope today – tap your sign", "hh.aria": "Zodiac signs", "try.link": "✦ Try free: your Sun&nbsp;&amp;&nbsp;Moon in seconds", "gruss.post": "Glad you came from our post ✨", "gruss.ig": "Welcome from Instagram ✨", "gruss.tt": "Welcome from TikTok ✨", "gruss.fb": "Welcome from Facebook ✨", "gruss.li": "Welcome from LinkedIn ✨", "gruss.teilen": "Someone shared Soraya with you ✨", "gruss.allg": "Lovely to have you here ✨", "gruss.knopf": "Try it free – no account",
@@ -1626,6 +1632,7 @@
         "faq.7a": "First, Soraya calculates the planetary positions at your birth with astronomical precision (Swiss Ephemeris). From that, an AI writes your personal reading. The texts are meant as an impulse for self-reflection – not as medical, legal or financial advice."
       },
       hu: {
+        "jahr.hinweis": "<span class=\"neu\">Új</span> A 2027. évre szóló horoszkópod – ingyen, PDF-ben is. <a href=\"https://app.sorayaluxuryastroguide.com/\">Kérem ›</a>",
         "title": "Soraya — Horoszkóp és születési képlet | Luxury Astro Guide",
         "mehr.auf": "Tovább olvasom", "mehr.zu": "Kevesebb",
         "h1.zusatz": " – személyes horoszkópod és születési képleted", "hh.titel": "A mai horoszkópod – koppints a jegyedre", "hh.aria": "Csillagjegyek", "try.link": "✦ Ingyenes teszt: a Nap- és Hold-jegyed", "gruss.post": "Örülünk, hogy a posztunkról érkeztél ✨", "gruss.ig": "Üdv az Instagramról ✨", "gruss.tt": "Üdv a TikTokról ✨", "gruss.fb": "Szia! A Facebook-oldalunkról jöttél? ✨", "gruss.li": "Üdv a LinkedInről ✨", "gruss.teilen": "Valaki megosztotta veled a Sorayát ✨", "gruss.allg": "Örülünk, hogy itt vagy ✨", "gruss.knopf": "Horoszkópod 10 mp alatt – ingyen",
@@ -1746,6 +1753,7 @@
         "faq.7a": "Először Soraya csillagászati pontossággal kiszámolja a születésed pillanatának bolygóállásait (Swiss Ephemeris). Ebből mesterséges intelligencia írja meg a személyes értelmezésedet. A szövegek az önismeretet segítő gondolatébresztők – nem orvosi, jogi vagy pénzügyi tanácsok."
       },
       it: {
+        "jahr.hinweis": "<span class=\"neu\">Nuovo</span> Il tuo oroscopo del 2027 – gratis, anche in PDF. <a href=\"https://app.sorayaluxuryastroguide.com/\">Scoprilo ›</a>",
         "title": "Soraya — Oroscopo e tema natale | Luxury Astro Guide",
         "mehr.auf": "Leggi di più", "mehr.zu": "Mostra meno",
         "h1.zusatz": " – il tuo oroscopo personale e tema natale", "hh.titel": "Il tuo oroscopo di oggi – tocca il tuo segno", "hh.aria": "Segni zodiacali", "try.link": "✦ Prova gratis: Sole e&nbsp;Luna subito", "gruss.post": "Che bello che arrivi dal nostro post ✨", "gruss.ig": "Benvenuti da Instagram ✨", "gruss.tt": "Benvenuti da TikTok ✨", "gruss.fb": "Benvenuti da Facebook ✨", "gruss.li": "Benvenuti da LinkedIn ✨", "gruss.teilen": "Qualcuno ha condiviso Soraya con te ✨", "gruss.allg": "Che bello averti qui ✨", "gruss.knopf": "Prova gratis – senza account",
