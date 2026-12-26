@@ -2128,7 +2128,7 @@
     var HIMMEL_T = {
       de: {heute: "Heute", mondIn: "Mond in", voll: "Vollmond", neu: "Neumond", inT: function(n){ return n === 0 ? "heute" : n === 1 ? "morgen" : "in " + n + " Tagen"; }},
       en: {heute: "Today", mondIn: "Moon in", voll: "Full Moon", neu: "New Moon", inT: function(n){ return n === 0 ? "today" : n === 1 ? "tomorrow" : "in " + n + " days"; }},
-      hu: {heute: "Ma", mondIn: "Hold", nach: " jegyben", voll: "Telihold", neu: "Újhold", inT: function(n){ return n === 0 ? "ma" : n === 1 ? "holnap" : n + " nap múlva"; }},
+      hu: {heute: "Ma", mondIn: "Hold", artikel: function(z){ return /^[aáeéiíoóöőuúüű]/i.test(z) ? "az" : "a"; }, nach: " jegyében", voll: "Telihold", neu: "Újhold", inT: function(n){ return n === 0 ? "ma" : n === 1 ? "holnap" : n + " nap múlva"; }},
       it: {heute: "Oggi", mondIn: "Luna in", voll: "Luna piena", neu: "Luna nuova", inT: function(n){ return n === 0 ? "oggi" : n === 1 ? "domani" : "tra " + n + " giorni"; }}};
     // Teilen-Karte 1080x1350: Sonne und Mond als grosse Zeichen, edel wie die Posts -- auf dem Geraet gezeichnet
     function teilKarte(a){
@@ -2199,7 +2199,7 @@
         // echter Mond (gleiches Bild wie in App und Posts), Lichtseite nach Beleuchtung und zu-/abnehmend
         var ill = Math.max(0, Math.min(100, +m.illumination || 0)), e = Math.acos(1 - 2 * ill / 100) * 180 / Math.PI;
         if (m.phase_index != null && +m.phase_index > 4) e = 360 - e;
-        box.innerHTML = '<span class="mond echt" aria-hidden="true">' + mondSvg(e, 13) + '</span><span>' + esc(T.mondIn) + " <b>" + esc(name(m.sign)) + "</b>" + esc(T.nach || "") + "</span>" +
+        box.innerHTML = '<span class="mond echt" aria-hidden="true">' + mondSvg(e, 13) + '</span><span>' + esc(T.mondIn + (T.artikel ? " " + T.artikel(name(m.sign)) : "")) + " <b>" + esc(name(m.sign)) + "</b>" + esc(T.nach || "") + "</span>" +
           '<span class="trenn">·</span><span>' + esc(ph[m.phase_index] || m.phase || "") + "</span>" +
           (Math.min(nv, nn) <= 14 ? '<span class="trenn naechst">·</span><span class="naechst">' + esc(naechst) + "</span>" : "");
         box.setAttribute("aria-label", T.heute + ": " + box.textContent);
