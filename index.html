@@ -718,6 +718,11 @@
   .hero .rad{position:absolute; left:50%; top:50%; width:min(780px,140vw); height:auto; z-index:-1; pointer-events:none; color:var(--gold);
     opacity:.36; transform:translate(-50%,-50%); filter:drop-shadow(0 0 10px rgba(233,207,156,.35));
     -webkit-mask-image:radial-gradient(circle at 50% 50%,#000 52%,rgba(0,0,0,.55) 66%,transparent 74%); mask-image:radial-gradient(circle at 50% 50%,#000 52%,rgba(0,0,0,.55) 66%,transparent 74%)}
+  /* Goldener 3D-Tierkreis (Blender): transparentes Bild, dreht sich per CSS */
+  .hero .rad-3d{position:absolute; left:50%; top:50%; width:min(880px,118vw); aspect-ratio:1; z-index:-1; pointer-events:none; opacity:.8;
+    transform:translate(-50%,-50%); -webkit-mask-image:linear-gradient(transparent 28%,#000 42%,#000 50%,transparent 74%); mask-image:linear-gradient(transparent 28%,#000 42%,#000 50%,transparent 74%)}
+  .hero .rad-3d img{display:block; width:100%; height:auto; animation:kreisen 180s linear infinite}
+  @media (prefers-reduced-motion:reduce){.hero .rad-3d img{animation:none}}
   /* Rad dreht sich sichtbar (eine Runde in 3 Minuten), die Zeichen leuchten sanft */
   .hero .rad-dreh{transform-box:view-box; transform-origin:50% 50%; animation:kreisen 180s linear infinite}
   .hero .rad text{animation:zeichenGlanz 6s ease-in-out infinite}
@@ -744,6 +749,7 @@
   @media (max-width:560px){
     .nav .name{display:none}
     .hero .rad{width:118vw; opacity:.4}
+    .hero .rad-3d{opacity:.65}
     .sec-head .eyebrow,.werte-titel{letter-spacing:.26em}
     .chip{display:flex; flex-direction:column; align-items:center; gap:3px; border-radius:14px; padding:9px 2px 8px!important; font-size:12.5px!important; line-height:1.2}
     .chip .z{margin:0; font-size:17px; line-height:1}
@@ -1237,7 +1243,7 @@
 
   <div class="wrap hero-inner">
     <div class="marke">
-      <svg class="rad" viewBox="-300 -300 600 600" aria-hidden="true" focusable="false"><g class="rad-dreh"><g fill="none" stroke="currentColor"><circle r="296" stroke-width=".8"/><circle r="288" stroke-width=".5" opacity=".7"/><circle r="244" stroke-width=".8"/><circle r="170" stroke-width=".5" stroke-dasharray="2 6" opacity=".8"/><path stroke-width=".7" d="M288.0 0.0L280.0 0.0M286.9 25.1L282.9 24.8M283.6 50.0L279.7 49.3M278.2 74.5L274.3 73.5M270.6 98.5L266.9 97.1M261.0 121.7L257.4 120.0M249.4 144.0L242.5 140.0M235.9 165.2L232.6 162.9M220.6 185.1L217.6 182.6M203.6 203.6L200.8 200.8M185.1 220.6L182.6 217.6M165.2 235.9L162.9 232.6M144.0 249.4L140.0 242.5M121.7 261.0L120.0 257.4M98.5 270.6L97.1 266.9M74.5 278.2L73.5 274.3M50.0 283.6L49.3 279.7M25.1 286.9L24.8 282.9M0.0 288.0L0.0 280.0M-25.1 286.9L-24.8 282.9M-50.0 283.6L-49.3 279.7M-74.5 278.2L-73.5 274.3M-98.5 270.6L-97.1 266.9M-121.7 261.0L-120.0 257.4M-144.0 249.4L-140.0 242.5M-165.2 235.9L-162.9 232.6M-185.1 220.6L-182.6 217.6M-203.6 203.6L-200.8 200.8M-220.6 185.1L-217.6 182.6M-235.9 165.2L-232.6 162.9M-249.4 144.0L-242.5 140.0M-261.0 121.7L-257.4 120.0M-270.6 98.5L-266.9 97.1M-278.2 74.5L-274.3 73.5M-283.6 50.0L-279.7 49.3M-286.9 25.1L-282.9 24.8M-288.0 0.0L-280.0 0.0M-286.9 -25.1L-282.9 -24.8M-283.6 -50.0L-279.7 -49.3M-278.2 -74.5L-274.3 -73.5M-270.6 -98.5L-266.9 -97.1M-261.0 -121.7L-257.4 -120.0M-249.4 -144.0L-242.5 -140.0M-235.9 -165.2L-232.6 -162.9M-220.6 -185.1L-217.6 -182.6M-203.6 -203.6L-200.8 -200.8M-185.1 -220.6L-182.6 -217.6M-165.2 -235.9L-162.9 -232.6M-144.0 -249.4L-140.0 -242.5M-121.7 -261.0L-120.0 -257.4M-98.5 -270.6L-97.1 -266.9M-74.5 -278.2L-73.5 -274.3M-50.0 -283.6L-49.3 -279.7M-25.1 -286.9L-24.8 -282.9M-0.0 -288.0L-0.0 -280.0M25.1 -286.9L24.8 -282.9M50.0 -283.6L49.3 -279.7M74.5 -278.2L73.5 -274.3M98.5 -270.6L97.1 -266.9M121.7 -261.0L120.0 -257.4M144.0 -249.4L140.0 -242.5M165.2 -235.9L162.9 -232.6M185.1 -220.6L182.6 -217.6M203.6 -203.6L200.8 -200.8M220.6 -185.1L217.6 -182.6M235.9 -165.2L232.6 -162.9M249.4 -144.0L242.5 -140.0M261.0 -121.7L257.4 -120.0M270.6 -98.5L266.9 -97.1M278.2 -74.5L274.3 -73.5M283.6 -50.0L279.7 -49.3M286.9 -25.1L282.9 -24.8M244.0 0.0L280.0 0.0M211.3 122.0L242.5 140.0M122.0 211.3L140.0 242.5M0.0 244.0L0.0 280.0M-122.0 211.3L-140.0 242.5M-211.3 122.0L-242.5 140.0M-244.0 0.0L-280.0 0.0M-211.3 -122.0L-242.5 -140.0M-122.0 -211.3L-140.0 -242.5M-0.0 -244.0L-0.0 -280.0M122.0 -211.3L140.0 -242.5M211.3 -122.0L242.5 -140.0"/></g><g class="rad-z" fill="currentColor" font-size="22" text-anchor="middle" dominant-baseline="central"><text x="67.8" y="-253.1">♈&#xFE0E;</text><text x="185.3" y="-185.3">♉&#xFE0E;</text><text x="253.1" y="-67.8">♊&#xFE0E;</text><text x="253.1" y="67.8">♋&#xFE0E;</text><text x="185.3" y="185.3">♌&#xFE0E;</text><text x="67.8" y="253.1">♍&#xFE0E;</text><text x="-67.8" y="253.1">♎&#xFE0E;</text><text x="-185.3" y="185.3">♏&#xFE0E;</text><text x="-253.1" y="67.8">♐&#xFE0E;</text><text x="-253.1" y="-67.8">♑&#xFE0E;</text><text x="-185.3" y="-185.3">♒&#xFE0E;</text><text x="-67.8" y="-253.1">♓&#xFE0E;</text></g></g></svg>
+      <div class="rad-3d" aria-hidden="true"><img src="/brand/tierkreis-3d.webp" alt="" width="1040" height="1040" decoding="async"></div>
       <img class="sigil-lg" src="brand/zeichen.svg" alt="" width="110" height="104" fetchpriority="high">
       <h1 class="word">SORAYA<span class="sr-only" data-t="h1.zusatz"> – dein persönliches Horoskop und Geburtshoroskop</span></h1>
     </div>
