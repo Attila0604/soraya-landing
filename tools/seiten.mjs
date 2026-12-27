@@ -574,6 +574,10 @@ const CSS = `
   .z-kopf{padding-bottom:clamp(20px,3vw,32px)}
   /* Goldenes 3D-Medaillon je Zeichen (Blender, tools/blender/objekte.py) */
   .z-medaillon{display:block;width:148px;height:148px;margin:0 auto 18px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
+  /* wiegt sich ganz langsam im Raum */
+  .z-medaillon{animation:medaillon 9s ease-in-out infinite}
+  @keyframes medaillon{0%,100%{transform:perspective(620px) rotateY(-20deg)}50%{transform:perspective(620px) rotateY(20deg) translateY(-4px)}}
+  @media (prefers-reduced-motion:reduce){.z-medaillon{animation:none}}
   .fakten{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:600px}
   .fakt{padding:11px 8px 10px;border-radius:14px}
   .fakt dt{font-size:9px;margin-bottom:4px}
