@@ -1,7 +1,7 @@
 """Goldene Armillarsphaere mit Tierkreis und Mond, nahtlose Schleife. szene.py <ordner> <breite> <samples> <bilder> [einzelbild]"""
 import bpy, math, random, sys
 from mathutils import Vector
-O,B,SA,N=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); ART=sys.argv[6]; EINZEL=int(sys.argv[5]) if len(sys.argv)>5 else None
+O,B,SA,N=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),int(sys.argv[4]); ART=sys.argv[6]; EINZEL=int(sys.argv[5]) if len(sys.argv)>5 and sys.argv[5]!='0' else None
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene
 def mat(name,farbe,metall=0,rau=.5,glut=None,staerke=0):
     m=bpy.data.materials.new(name); m.use_nodes=True; p=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED')

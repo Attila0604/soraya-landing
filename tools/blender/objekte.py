@@ -1,7 +1,7 @@
 """Einzelne Soraya-Objekte, transparent: ding.py <ziel.png> <kante> <samples> <kugel|ringe|portal|zeichen:N>"""
 import bpy,math,random,sys
 from mathutils import Vector
-Z,B,SA,ART=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]
+Z,B,SA,ART=sys.argv[1],int(sys.argv[2]),int(sys.argv[3]),sys.argv[4]; N=int(sys.argv[5]) if len(sys.argv)>5 else 0; VON,BIS=(int(sys.argv[6]),int(sys.argv[7])) if N else (0,0); TUN=[]
 bpy.ops.wm.read_factory_settings(use_empty=True); sc=bpy.context.scene; O=bpy.ops.mesh
 def mat(farbe,metall=0,rau=.5,glut=None,st=0,trans=0,alpha=1):
     m=bpy.data.materials.new('m'); m.use_nodes=True; p=next(n for n in m.node_tree.nodes if n.type=='BSDF_PRINCIPLED'); i=p.inputs
@@ -25,17 +25,18 @@ if ART=='kugel':
     nebel=mat((.10,.03,.22),0,.6,(.30,.09,.62),.5); nt=nebel.node_tree; p=next(n for n in nt.nodes if n.type=='BSDF_PRINCIPLED')
     t=nt.nodes.new('ShaderNodeTexNoise'); t.inputs['Scale'].default_value=1.9; t.inputs['Detail'].default_value=8; t.inputs['Distortion'].default_value=1.4; r=nt.nodes.new('ShaderNodeValToRGB'); e=r.color_ramp.elements
     e[0].position=.36; e[0].color=(.010,.004,.035,1); e[1].position=.70; e[1].color=(.36,.11,.62,1); x=e.new(.54); x.color=(.055,.016,.16,1)
-    c=nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(c.outputs['Object'],t.inputs['Vector']); nt.links.new(t.outputs[0],r.inputs[0]); nt.links.new(r.outputs[0],p.inputs['Emission Color']); nt.links.new(r.outputs[0],p.inputs['Base Color'])
+    c=nt.nodes.new('ShaderNodeTexCoord'); mp=nt.nodes.new('ShaderNodeMapping'); nt.links.new(c.outputs['Object'],mp.inputs['Vector']); nt.links.new(mp.outputs[0],t.inputs['Vector']); TUN.append(lambda w: setattr(mp.inputs['Location'],'default_value',(.22*math.cos(w),.22*math.sin(w),.10*math.sin(w)))); nt.links.new(t.outputs[0],r.inputs[0]); nt.links.new(r.outputs[0],p.inputs['Emission Color']); nt.links.new(r.outputs[0],p.inputs['Base Color'])
     i=p.inputs; i['Coat Weight'].default_value=1; i['Coat Roughness'].default_value=.03; i['Emission Strength'].default_value=.9
     kugel(1.0,(0,0,.22),nebel)
     for _ in range(46):
         a,b=random.uniform(-1.1,1.1),random.uniform(-1.0,1.1); O.primitive_ico_sphere_add(radius=random.choice([.007,.010,.016]),location=(1.012*math.sin(a)*math.cos(b),-1.012*math.cos(a)*math.cos(b),.22+1.012*math.sin(b))); fertig(stern)
-    funkel(.17,(-.12,-1.06,.42),stern)
+    fu=funkel(.17,(-.12,-1.06,.42),stern); TUN.append(lambda w: setattr(fu,'scale',(1+.28*math.sin(2*w),)*3))
     for z,rr,d in ((-.80,.66,.055),(-.93,.60,.035),(-1.10,.80,.06)): reif(rr,d,(0,0,z))
     O.primitive_cone_add(vertices=96,radius1=.76,radius2=.58,depth=.26,location=(0,0,-.98)); fertig(gold)
 elif ART=='ringe':
-    reif(.80,.085,(-.46,0,0),(math.radians(78),math.radians(14),math.radians(16))); reif(.80,.085,(.46,0,0),(math.radians(78),math.radians(-14),math.radians(-28)))
-    funkel(.20,(0,-.55,1.02)); funkel(.09,(1.28,-.2,.72)); funkel(.07,(-1.28,-.2,-.70)); skala=3.1
+    r1=reif(.80,.085,(-.46,0,0),(math.radians(78),math.radians(14),math.radians(16))); r2=reif(.80,.085,(.46,0,0),(math.radians(78),math.radians(-14),math.radians(-28)))
+    TUN.append(lambda w: (setattr(r1,'rotation_euler',(math.radians(78+6*math.sin(w)),math.radians(14),math.radians(16+15*math.sin(w)))),setattr(r2,'rotation_euler',(math.radians(78-6*math.sin(w)),math.radians(-14),math.radians(-28-15*math.sin(w))))))
+    f3=funkel(.20,(0,-.55,1.02)); TUN.append(lambda w: setattr(f3,'scale',(1+.22*math.sin(2*w),)*3)); funkel(.09,(1.28,-.2,.72)); funkel(.07,(-1.28,-.2,-.70)); skala=3.1
 elif ART=='portal':
     def bogen(b,h,d):
         cu=bpy.data.curves.new('b','CURVE'); cu.dimensions='3D'; cu.bevel_depth=d; cu.bevel_resolution=8; sp=cu.splines.new('POLY')
@@ -66,4 +67,10 @@ n.links.new(c.outputs['Generated'],t.inputs['Vector']); n.links.new(t.outputs[0]
 for ort,st,gr,fa in (((-4,-5,4),700,1.6,(1,.84,.62)),((4.5,-3,-1),330,2,(.72,.5,1)),((1,-5,5),260,1.2,(1,.9,.75))):
     l=bpy.data.lights.new('l','AREA'); l.energy=st; l.shape='DISK'; l.size=gr*.8; l.color=fa; o=bpy.data.objects.new('l',l); sc.collection.objects.link(o); o.location=ort; o.rotation_euler=(-Vector(ort)).to_track_quat('-Z','Y').to_euler()
 c=bpy.data.cameras.new('c'); c.type='ORTHO'; c.ortho_scale=skala; o=bpy.data.objects.new('c',c); sc.collection.objects.link(o); o.location=(0,-10,.9 if ART in('kugel','ringe') else 0); o.rotation_euler=(Vector((0,0,-.05))-o.location).to_track_quat('-Z','Y').to_euler(); sc.camera=o
-sc.render.engine='CYCLES'; sc.cycles.samples=SA; sc.cycles.use_denoising=True; sc.cycles.max_bounces=5; sc.render.film_transparent=True; sc.render.resolution_x=sc.render.resolution_y=B; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.render.filepath=Z; bpy.ops.render.render(write_still=True)
+sc.render.engine='CYCLES'; sc.cycles.samples=SA; sc.cycles.use_denoising=True; sc.cycles.max_bounces=5; sc.render.film_transparent=True; sc.render.resolution_x=sc.render.resolution_y=B; sc.view_settings.view_transform='AgX'; sc.view_settings.look='AgX - Medium High Contrast'; sc.render.filepath=Z
+if not N: bpy.ops.render.render(write_still=True)
+else:
+    sc.render.use_persistent_data=True
+    for q in range(VON,BIS):
+        for t in TUN: t(2*math.pi*q/N)
+        bpy.context.view_layer.update(); sc.render.filepath=f'{Z}/b_{q:03d}.png'; bpy.ops.render.render(write_still=True)
