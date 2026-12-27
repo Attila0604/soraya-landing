@@ -572,7 +572,8 @@ const CSS = `
   /* Runde 8: radikal kuerzer */
   .intro{font-size:clamp(18px,2.2vw,21px)}
   .z-kopf{padding-bottom:clamp(20px,3vw,32px)}
-  .z-glyph{width:88px;height:88px;font-size:44px;margin-bottom:18px}
+  /* Goldenes 3D-Medaillon je Zeichen (Blender, tools/blender/objekte.py) */
+  .z-medaillon{display:block;width:148px;height:148px;margin:0 auto 18px;filter:drop-shadow(0 14px 30px rgba(0,0,0,.45))}
   .fakten{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;max-width:600px}
   .fakt{padding:11px 8px 10px;border-radius:14px}
   .fakt dt{font-size:9px;margin-bottom:4px}
@@ -856,7 +857,7 @@ function zeichenSeite(l, i) {
 <main class="wrap">
 ${krumen(l, teile)}
 <header class="z-kopf">
-  <div class="z-glyph" aria-hidden="true">${glyph(i)}</div>
+  <img class="z-medaillon" src="/brand/zeichen-3d/${KEYS[i].toLowerCase()}.webp" alt="" width="420" height="420" fetchpriority="high" decoding="async">
   <span class="eyebrow linien">${esc(d.zeitraum)}</span>
   <h1>${esc(d.h1)}</h1>
   ${kurzMehr(l, [d.intro], { min: 0, max: 0, cls: "intro", minRest: 30 })}
