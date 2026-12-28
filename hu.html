@@ -624,6 +624,11 @@
   .ergebnis.neu .licht .sym{animation:funkeln 1.8s ease .5s both}
   .ergebnis.neu .erg-hinweis{animation:aufgehen .6s ease .35s both}
   .horo.neu > *{animation:aufgehen .5s ease both}
+  /* Tageskarte: das Horoskop dreht sich beim Antippen eines Zeichens wie eine Karte um */
+  .horo{perspective:1100px}
+  .horo.neu{animation:karteDrehen .85s cubic-bezier(.2,.7,.2,1) both; transform-origin:50% 50%; backface-visibility:hidden}
+  @keyframes karteDrehen{0%{transform:rotateY(-100deg); opacity:0; box-shadow:0 0 0 rgba(233,207,156,0)}
+    60%{opacity:1; box-shadow:0 0 40px rgba(233,207,156,.25)} 100%{transform:none; box-shadow:0 0 0 rgba(233,207,156,0)}}
 
   /* ---------- Footer ---------- */
   footer{padding:52px 0 44px; margin-top:0; background:linear-gradient(180deg,transparent,rgba(201,168,106,.03))}
@@ -732,6 +737,12 @@
   @keyframes halo{50%{opacity:.55; transform:translate(-50%,-50%) scale(1.08)}}
   .hero .rad text{font-family:"SorayaZeichen",serif}
   @keyframes kreisen{to{transform:rotate(360deg)}}
+  /* 3D-Mond (mond3d.js, WebGL): schwebt rechts vor dem Tierkreis, echte Phase von heute, mit dem Finger drehbar */
+  .hero-mond{position:absolute; left:calc(50% + min(330px,37vw)); top:10%; width:clamp(92px,17vw,190px); aspect-ratio:1; z-index:0;
+    transform:translate(-50%,-50%) translate(var(--mx,0px),var(--my,0px)); transition:transform .6s ease-out}
+  .hero-mond .mond3d{position:absolute; left:-30%; top:-30%; width:160%; height:160%; cursor:grab; opacity:0; animation:einblenden 1.2s ease .2s forwards}
+  .hero-mond .mond3d:active{cursor:grabbing}
+  @media (max-width:560px){ .hero-mond{top:24%; left:calc(50% + 35vw); width:84px} }
   /* eine klare Hauptaktion: der passende Knopf fuers Geraet ist gold */
   html.is-android .store-btn:not(.ios-btn),html.is-ios .store-btn.ios-btn,html.is-desktop .store-btn.ios-btn{
     background:linear-gradient(180deg,#ecd7a6,#c9a86a); border-color:rgba(255,240,205,.55); color:#1a1209;
@@ -1139,7 +1150,7 @@
     html{scroll-behavior:auto}
     html.js .reveal{opacity:1; transform:none; transition:none}
     .scroll-cue span.line{animation:none}
-    .ergebnis.neu *,.horo.neu > *,.faq details[open] p,.himmel-heute,details.mehr[open]>*{animation:none!important}
+    .ergebnis.neu *,.horo.neu,.horo.neu > *,.faq details[open] p,.himmel-heute,details.mehr[open]>*{animation:none!important}
     .faq details::details-content{transition:none!important}
     .gold-btn,.chip,.store-btn,.feat{transition:none!important}
   }
@@ -1212,6 +1223,7 @@
   }
   @media (max-width:380px){ .phone:not(.spielt) .screen{aspect-ratio:9/14.2} .zk b{font-size:15px} .zk{gap:4px} .showcase .feat h3{font-size:17.5px} }
 </style>
+<script defer src="/mond3d.js"></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -1244,6 +1256,7 @@
   <div class="wrap hero-inner">
     <div class="marke">
       <div class="rad-3d" aria-hidden="true"><img src="/brand/tierkreis-3d.webp" alt="" width="1040" height="1040" decoding="async"></div>
+      <div class="hero-mond" id="heroMond" aria-hidden="true"></div>
       <img class="sigil-lg" src="/brand/zeichen.svg" alt="" width="110" height="104" fetchpriority="high">
       <h1 class="word">SORAYA<span class="sr-only" data-t="h1.zusatz"> – személyes horoszkópod és születési képleted</span></h1>
     </div>
@@ -2193,6 +2206,19 @@
         bild(' opacity=".5"') + '<circle cx="' + c + '" cy="' + c + '" r="' + r + '" fill="#0b0716" fill-opacity=".8"/>' +
         (e < 1 || e > 359 ? "" : e > 178 && e < 182 ? bild("") : bild(' clip-path="url(#' + id + ')"')) + "</svg>";
     }
+    // 3D-Mond im Kopfbereich: sofort mit der ungefaehren Phase (aus dem Datum), genau sobald /sky da ist
+    function heroMond(e){
+      function los(){ var box = document.getElementById("heroMond"); if (box && window.SorayaMond3D) window.SorayaMond3D.zeige(box, e, { radius: 0.39, schein: 0.95 }); }
+      if (window.SorayaMond3D) los(); else document.addEventListener("DOMContentLoaded", los);
+    }
+    (function(){
+      var syn = 29.530588853, alter = (((Date.now() / 86400000 - Date.UTC(2000, 0, 6, 18, 14) / 86400000) % syn) + syn) % syn;
+      heroMond(alter / syn * 360);
+      var box = document.getElementById("heroMond");
+      if (box && !matchMedia("(prefers-reduced-motion: reduce)").matches) addEventListener("pointermove", function(ev){
+        box.style.setProperty("--mx", ((ev.clientX / innerWidth) - .5) * 18 + "px"); box.style.setProperty("--my", ((ev.clientY / innerHeight) - .5) * 12 + "px");
+      }, { passive: true });
+    })();
     (function himmelHeute(){
       var box = document.getElementById("himmelHeute"); if (!box || !window.fetch) return;
       var T = HIMMEL_T[lang] || HIMMEL_T.en, ph = PHASEN[lang] || PHASEN.en;
@@ -2205,6 +2231,7 @@
         // echter Mond (gleiches Bild wie in App und Posts), Lichtseite nach Beleuchtung und zu-/abnehmend
         var ill = Math.max(0, Math.min(100, +m.illumination || 0)), e = Math.acos(1 - 2 * ill / 100) * 180 / Math.PI;
         if (m.phase_index != null && +m.phase_index > 4) e = 360 - e;
+        heroMond(e);
         box.innerHTML = '<span class="mond echt" aria-hidden="true">' + mondSvg(e, 13) + '</span><span>' + esc(T.mondIn + (T.artikel ? " " + T.artikel(name(m.sign)) : "")) + " <b>" + esc(name(m.sign)) + "</b>" + esc(T.nach || "") + "</span>" +
           '<span class="trenn">·</span><span>' + esc(ph[m.phase_index] || m.phase || "") + "</span>" +
           (Math.min(nv, nn) <= 14 ? '<span class="trenn naechst">·</span><span class="naechst">' + esc(naechst) + "</span>" : "");
