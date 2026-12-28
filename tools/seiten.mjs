@@ -275,7 +275,7 @@ const hubDa = (l) => INHALT[l].some(Boolean);
 function zeichenKarten(l, ohne = -1) {
   return KEYS.map((k, i) => {
     if (i === ohne) return "";
-    const innen = `<span class="zk-sym" aria-hidden="true">${glyph(i)}</span><b>${esc(NAMEN[l][i])}</b><small>${zeitraumHtml(l, i)}</small>`;
+    const innen = `<span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/${KEYS[i].toLowerCase()}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>${esc(NAMEN[l][i])}</b><small>${zeitraumHtml(l, i)}</small>`;
     return hat(l, i) ? `<a class="zk" href="${zeichenPfad(l, i)}">${innen}</a>` : `<span class="zk">${innen}</span>`;
   }).join("");
 }
@@ -453,6 +453,8 @@ const CSS = `
   a.zk:hover{border-color:var(--gold-dim);transform:translateY(-2px);box-shadow:0 14px 30px -20px rgba(201,168,106,.6)}
   a.zk:focus-visible{border-radius:16px}
   .zk-sym{font-family:"SorayaZeichen",serif;font-size:27px;line-height:1.15;color:var(--gold-soft);text-shadow:0 0 16px rgba(201,168,106,.4)}
+  .zk-med{display:block;width:64px;height:64px;margin:-6px auto 2px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .zk:hover .zk-med{transform:translateY(-3px) rotate(-6deg) scale(1.06)}
   .zk b{font:600 19px/1.2 var(--display);color:var(--ink);max-width:100%;overflow-wrap:anywhere}
   .zk small{font-size:11.5px;line-height:1.3;color:var(--mist-dim)}
   .zk small span{white-space:nowrap}
@@ -919,7 +921,7 @@ function hubSeite(l) {
   const ziele = Object.fromEntries(LANGS.map((x) => [x, hubDa(x) ? HUB[x] : HOME[x]]));
   const teile = [["Soraya", HOME[l]], [u.zeichen, pfad]];
   const karten = KEYS.map((k, i) => {
-    const innen = `<span class="zk-sym" aria-hidden="true">${glyph(i)}</span><b>${esc(NAMEN[l][i])}</b><small>${zeitraumHtml(l, i)}</small><em>${esc(ELEMENTE[l][i % 4])}</em>`;
+    const innen = `<span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/${KEYS[i].toLowerCase()}.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>${esc(NAMEN[l][i])}</b><small>${zeitraumHtml(l, i)}</small><em>${esc(ELEMENTE[l][i % 4])}</em>`;
     return hat(l, i) ? `<a class="zk" href="${zeichenPfad(l, i)}">${innen}</a>` : `<span class="zk">${innen}</span>`;
   }).join("");
   const elemente = ELEMENTE[l].map((e, n) => `<div class="karte"><h3>${esc(e)}</h3><p>${esc(u.hubElementText[n])}</p>${[n, n + 4, n + 8].map((j) => {

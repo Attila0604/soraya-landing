@@ -905,6 +905,24 @@
     background:radial-gradient(120% 80% at 50% 0%, rgba(201,168,106,.08), transparent 62%), var(--panel); transition:border-color .25s, transform .25s, box-shadow .25s}
   a.zk:hover{border-color:var(--gold-dim); transform:translateY(-2px); box-shadow:0 14px 30px -20px rgba(201,168,106,.6)}
   .zk-sym{font-family:"SorayaZeichen",serif; font-size:27px; line-height:1.15; color:var(--gold-soft); text-shadow:0 0 16px rgba(201,168,106,.4)}
+  /* 3D-Medaillons (Blender, brand/zeichen-3d/klein) statt flacher Zeichen */
+  .zk-med{display:block; width:64px; height:64px; margin:-6px auto 2px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45)); transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .zk:hover .zk-med{transform:translateY(-3px) rotate(-6deg) scale(1.06)}
+  @media (max-width:560px){ .zk-med{width:54px; height:54px} }
+  /* Sammelkarten: Kacheln und Funktions-Karten neigen sich unter Finger/Maus, goldener Glanz wandert mit */
+  .neigt{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .neigt.glanz{transition:transform .08s linear}
+  .zk.neigt{position:relative; overflow:hidden}
+  a.zk.neigt:hover,.feat.neigt:hover{transform:perspective(700px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateY(-2px)}
+  .glanz-schicht{position:absolute; inset:0; border-radius:inherit; pointer-events:none; opacity:0; transition:opacity .4s ease; z-index:2; mix-blend-mode:screen;
+    background:radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(255,236,190,.2), rgba(255,236,190,.05) 30%, transparent 58%)}
+  .neigt.glanz .glanz-schicht{opacity:1}
+  /* Sternschnuppen im Kopfbereich */
+  .schnuppe{position:absolute; z-index:0; width:150px; height:1.5px; pointer-events:none; border-radius:2px; opacity:0;
+    background:linear-gradient(90deg, rgba(255,236,190,.9), rgba(255,236,190,0)); transform-origin:0 50%; animation:schnuppe 1.3s ease-out forwards}
+  .schnuppe::after{content:""; position:absolute; left:-2px; top:-2px; width:5px; height:5px; border-radius:50%; background:#fff6dc; box-shadow:0 0 10px 3px rgba(255,226,160,.7)}
+  @keyframes schnuppe{0%{opacity:0; transform:rotate(var(--w,-24deg)) translateX(0)}12%{opacity:1}100%{opacity:0; transform:rotate(var(--w,-24deg)) translateX(-260px)}}
+  @media (prefers-reduced-motion:reduce){ .neigt{transform:none} .zk:hover .zk-med{transform:none} }
   .zk b{font:600 19px/1.2 var(--display); color:var(--ink); max-width:100%; overflow-wrap:anywhere}
   .zk small{font-size:11.5px; line-height:1.3; color:var(--mist-dim); letter-spacing:.01em}
   .zk small span{white-space:nowrap} /* Datum bricht hoechstens nach dem Strich um */
@@ -1478,7 +1496,7 @@
       <span class="eyebrow" data-t="zk.eyebrow">Astro knowledge</span>
       <h2 class="head" data-t="zk.head">The 12 <span class="gold">zodiac signs</span></h2>
     </div>
-    <div class="zk-grid reveal" id="zeichenListe"><!-- ZEICHEN:START --><a class="zk" href="/en/zodiac/aries"><span class="zk-sym" aria-hidden="true">♈︎</span><b>Aries</b><small><span>21 Mar –</span> <span>19 Apr</span></small></a><a class="zk" href="/en/zodiac/taurus"><span class="zk-sym" aria-hidden="true">♉︎</span><b>Taurus</b><small><span>20 Apr –</span> <span>20 May</span></small></a><a class="zk" href="/en/zodiac/gemini"><span class="zk-sym" aria-hidden="true">♊︎</span><b>Gemini</b><small><span>21 May –</span> <span>20 Jun</span></small></a><a class="zk" href="/en/zodiac/cancer"><span class="zk-sym" aria-hidden="true">♋︎</span><b>Cancer</b><small><span>21 Jun –</span> <span>22 Jul</span></small></a><a class="zk" href="/en/zodiac/leo"><span class="zk-sym" aria-hidden="true">♌︎</span><b>Leo</b><small><span>23 Jul –</span> <span>22 Aug</span></small></a><a class="zk" href="/en/zodiac/virgo"><span class="zk-sym" aria-hidden="true">♍︎</span><b>Virgo</b><small><span>23 Aug –</span> <span>22 Sept</span></small></a><a class="zk" href="/en/zodiac/libra"><span class="zk-sym" aria-hidden="true">♎︎</span><b>Libra</b><small><span>23 Sept –</span> <span>22 Oct</span></small></a><a class="zk" href="/en/zodiac/scorpio"><span class="zk-sym" aria-hidden="true">♏︎</span><b>Scorpio</b><small><span>23 Oct –</span> <span>21 Nov</span></small></a><a class="zk" href="/en/zodiac/sagittarius"><span class="zk-sym" aria-hidden="true">♐︎</span><b>Sagittarius</b><small><span>22 Nov –</span> <span>21 Dec</span></small></a><a class="zk" href="/en/zodiac/capricorn"><span class="zk-sym" aria-hidden="true">♑︎</span><b>Capricorn</b><small><span>22 Dec –</span> <span>19 Jan</span></small></a><a class="zk" href="/en/zodiac/aquarius"><span class="zk-sym" aria-hidden="true">♒︎</span><b>Aquarius</b><small><span>20 Jan –</span> <span>18 Feb</span></small></a><a class="zk" href="/en/zodiac/pisces"><span class="zk-sym" aria-hidden="true">♓︎</span><b>Pisces</b><small><span>19 Feb –</span> <span>20 Mar</span></small></a><!-- ZEICHEN:END --></div>
+    <div class="zk-grid reveal" id="zeichenListe"><!-- ZEICHEN:START --><a class="zk" href="/en/zodiac/aries"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/ari.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Aries</b><small><span>21 Mar –</span> <span>19 Apr</span></small></a><a class="zk" href="/en/zodiac/taurus"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/tau.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Taurus</b><small><span>20 Apr –</span> <span>20 May</span></small></a><a class="zk" href="/en/zodiac/gemini"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/gem.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Gemini</b><small><span>21 May –</span> <span>20 Jun</span></small></a><a class="zk" href="/en/zodiac/cancer"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/can.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Cancer</b><small><span>21 Jun –</span> <span>22 Jul</span></small></a><a class="zk" href="/en/zodiac/leo"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/leo.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Leo</b><small><span>23 Jul –</span> <span>22 Aug</span></small></a><a class="zk" href="/en/zodiac/virgo"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/vir.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Virgo</b><small><span>23 Aug –</span> <span>22 Sept</span></small></a><a class="zk" href="/en/zodiac/libra"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/lib.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Libra</b><small><span>23 Sept –</span> <span>22 Oct</span></small></a><a class="zk" href="/en/zodiac/scorpio"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/sco.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Scorpio</b><small><span>23 Oct –</span> <span>21 Nov</span></small></a><a class="zk" href="/en/zodiac/sagittarius"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/sag.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Sagittarius</b><small><span>22 Nov –</span> <span>21 Dec</span></small></a><a class="zk" href="/en/zodiac/capricorn"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/cap.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Capricorn</b><small><span>22 Dec –</span> <span>19 Jan</span></small></a><a class="zk" href="/en/zodiac/aquarius"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/aqu.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Aquarius</b><small><span>20 Jan –</span> <span>18 Feb</span></small></a><a class="zk" href="/en/zodiac/pisces"><span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/pis.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>Pisces</b><small><span>19 Feb –</span> <span>20 Mar</span></small></a><!-- ZEICHEN:END --></div>
     <a class="zk-alle" id="zeichenAlle" data-zk-hub href="/en/zodiac" data-t="zk.alle">All zodiac signs at a glance ›</a>
   </div>
 </section>
@@ -2219,6 +2237,31 @@
         box.style.setProperty("--mx", ((ev.clientX / innerWidth) - .5) * 18 + "px"); box.style.setProperty("--my", ((ev.clientY / innerHeight) - .5) * 12 + "px");
       }, { passive: true });
     })();
+    // Sammelkarten + Sternschnuppen (nur mit Bewegung)
+    (function(){
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      setTimeout(function(){ document.querySelectorAll(".zk, .feat").forEach(function(k){
+        k.classList.add("neigt"); var raf = 0;
+        var gl = document.createElement("span"); gl.className = "glanz-schicht"; gl.setAttribute("aria-hidden", "true"); k.appendChild(gl);
+        function setze(ev){ var r = k.getBoundingClientRect(), x = Math.min(1, Math.max(0, (ev.clientX - r.left) / r.width)), y = Math.min(1, Math.max(0, (ev.clientY - r.top) / r.height));
+          cancelAnimationFrame(raf); raf = requestAnimationFrame(function(){ k.style.setProperty("--rx", ((.5 - y) * 10).toFixed(2) + "deg"); k.style.setProperty("--ry", ((x - .5) * 12).toFixed(2) + "deg");
+            k.style.setProperty("--gx", (x * 100).toFixed(1) + "%"); k.style.setProperty("--gy", (y * 100).toFixed(1) + "%"); k.classList.add("glanz"); }); }
+        function zurueck(){ cancelAnimationFrame(raf); k.style.setProperty("--rx", "0deg"); k.style.setProperty("--ry", "0deg"); k.classList.remove("glanz"); }
+        k.addEventListener("pointermove", setze); k.addEventListener("pointerdown", setze); k.addEventListener("pointerleave", zurueck);
+        k.addEventListener("pointerup", function(ev){ if (ev.pointerType !== "mouse") zurueck(); }); k.addEventListener("pointercancel", zurueck);
+      }); }, 0);   // erst nach dem Umschreiben der Sternzeichen-Liste (andere Sprachen)
+      var hero = document.querySelector(".hero"), sichtbar = true; if (!hero) return;
+      if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ sichtbar = es[0].isIntersecting; }).observe(hero);
+      function schnuppe(){
+        if (sichtbar && !document.hidden) {
+          var s = document.createElement("span"); s.className = "schnuppe"; s.setAttribute("aria-hidden", "true");
+          s.style.left = (45 + Math.random() * 50) + "%"; s.style.top = (4 + Math.random() * 30) + "%"; s.style.setProperty("--w", (-18 - Math.random() * 22).toFixed(1) + "deg");
+          hero.appendChild(s); setTimeout(function(){ s.remove(); }, 1500);
+        }
+        setTimeout(schnuppe, 7000 + Math.random() * 9000);
+      }
+      setTimeout(schnuppe, 2500);
+    })();
     (function himmelHeute(){
       var box = document.getElementById("himmelHeute"); if (!box || !window.fetch) return;
       var T = HIMMEL_T[lang] || HIMMEL_T.en, ph = PHASEN[lang] || PHASEN.en;
@@ -2440,7 +2483,7 @@
       var M = null; try { M = JSON.parse(dat.textContent)[lang]; } catch (e) {}
       if (!M || !M.z) return;
       liste.innerHTML = KEYS.map(function(k){
-        var z = M.z[k] || [], innen = '<span class="zk-sym" aria-hidden="true">' + glyph(k) + "</span><b>" + esc(name(k)) + "</b><small>" + String(z[1] || "").split(/\s–\s/).map(function(t, i, a){ return "<span>" + esc(t) + (i < a.length - 1 ? "\u00a0–" : "") + "</span>"; }).join(" ") + "</small>";
+        var z = M.z[k] || [], innen = '<span class="zk-sym" aria-hidden="true"><img class="zk-med" src="/brand/zeichen-3d/klein/' + k.toLowerCase() + '.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></span><b>' + esc(name(k)) + "</b><small>" + String(z[1] || "").split(/\s–\s/).map(function(t, i, a){ return "<span>" + esc(t) + (i < a.length - 1 ? "\u00a0–" : "") + "</span>"; }).join(" ") + "</small>";
         return z[0] ? '<a class="zk" href="' + esc(z[0]) + '">' + innen + "</a>" : '<span class="zk">' + innen + "</span>";
       }).join("");
       document.querySelectorAll("[data-zk-hub]").forEach(function(a){ if (M.hub) { a.href = M.hub; a.hidden = false; } else a.hidden = true; });
