@@ -1,5 +1,5 @@
 """Seriöse Symbol-Medaillons (Horoskop- und Partner-Zeilen), transparent:
-symbol_medaillon.py <ziel.png> <kante> <samples> <stern|venus|sonne|mond|trigon|quadrat|ringe|merkur|jupiter|saturn|eins|zwei|drei>
+symbol_medaillon.py <ziel.png> <kante> <samples> <stern|venus|sonne|mond|trigon|quadrat|ringe|merkur|jupiter|saturn|eins|zwei|drei|feuer|erde|luft|wasser|kardinal|fix|beweglich|mars|uranus|neptun|pluto>
 Goldene Münze mit erhabenem Rand, Spiegel aus dunkler Nacht-Emaille, darauf ein klassisches Zeichen als polierte Goldlinie."""
 import bpy, math, sys
 from mathutils import Vector
@@ -105,6 +105,33 @@ elif ART == 'jupiter':  # Sternstunden: Jupiter (Glueck, Wachstum)
 elif ART == 'saturn':   # Hier langsamer: Saturn (Geduld, Struktur)
     linie([(-.14, .5), (-.14, -.04)]); linie([(-.32, .32), (.04, .32)])
     linie(glatt([(-.14, .06), (-.02, .18), (.13, .17), (.23, .04), (.21, -.14), (.12, -.3), (.1, -.42), (.18, -.5), (.29, -.48)]))
+elif ART in ('feuer', 'luft', 'wasser', 'erde'):  # Elemente: klassische Dreiecke
+    hoch = ART in ('feuer', 'luft'); h = .5; bx = .5
+    sp, ba = (.5, -.36) if hoch else (-.5, .36)
+    linie([(0, sp), (bx, ba), (-bx, ba)], True)
+    if ART in ('luft', 'erde'):
+        q = (sp + ba) / 2 + (.02 if hoch else -.02); x = bx * .5 + .1
+        linie([(-x, q), (x, q)])
+elif ART == 'kardinal': # Qualitaet: Aufbruch (Pfeil nach oben)
+    linie([(0, -.5), (0, .46)]); linie([(-.3, .18), (0, .5), (.3, .18)])
+elif ART == 'fix':      # Qualitaet: Bestaendigkeit (Quadrat mit Mitte)
+    a = .36; linie([(-a, -a), (a, -a), (a, a), (-a, a)], True); punkt(0, 0, .11)
+elif ART == 'beweglich':  # Qualitaet: Wandel (Kreispfeil)
+    r = .36; linie(*kreis(0, 0, r, 70, 370, 80))
+    e = math.radians(370); ex, ez = r * math.cos(e), r * math.sin(e)
+    tx, tz = -math.sin(e), math.cos(e)  # Laufrichtung am Ende
+    def zur(w):
+        c, s_ = math.cos(math.radians(w)), math.sin(math.radians(w)); return (ex - .2 * (tx * c - tz * s_), ez - .2 * (tx * s_ + tz * c))
+    linie([zur(32), (ex, ez), zur(-32)])
+elif ART == 'mars':
+    linie(*kreis(-.1, -.12, .27)); linie([(.09, .07), (.42, .4)]); linie([(.16, .42), (.43, .42), (.43, .15)])
+elif ART == 'uranus':
+    linie(*kreis(0, -.4, .11)); linie([(0, -.29), (0, .38)]); linie([(-.3, .06), (.3, .06)])
+    linie([(-.3, .4), (-.3, -.22)]); linie([(.3, .4), (.3, -.22)])
+elif ART == 'neptun':
+    linie(glatt([(-.36, .46), (-.32, .14), (-.18, -.04), (0, -.08), (.18, -.04), (.32, .14), (.36, .46)])); linie([(0, .48), (0, -.56)]); linie([(-.2, -.34), (.2, -.34)])
+elif ART == 'pluto':
+    linie(*kreis(0, .3, .14)); linie(*kreis(0, .26, .3, 200, 340, 48)); linie([(0, -.04), (0, -.58)]); linie([(-.18, -.34), (.18, -.34)])
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 else:
