@@ -1,0 +1,106 @@
+"""Seriöse Symbol-Medaillons (Horoskop- und Partner-Zeilen), transparent:
+symbol_medaillon.py <ziel.png> <kante> <samples> <stern|venus|sonne|mond|trigon|quadrat|ringe|merkur>
+Goldene Münze mit erhabenem Rand, Spiegel aus dunkler Nacht-Emaille, darauf ein klassisches Zeichen als polierte Goldlinie."""
+import bpy, math, sys
+from mathutils import Vector
+
+Z, B, SA, ART = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4]
+bpy.ops.wm.read_factory_settings(use_empty=True)
+sc = bpy.context.scene
+
+
+def mat(farbe, metall=0, rau=.5, coat=0):
+    m = bpy.data.materials.new('m'); m.use_nodes = True
+    i = next(n for n in m.node_tree.nodes if n.type == 'BSDF_PRINCIPLED').inputs
+    i['Base Color'].default_value = (*farbe, 1); i['Metallic'].default_value = metall; i['Roughness'].default_value = rau
+    if coat: i['Coat Weight'].default_value = coat; i['Coat Roughness'].default_value = .06
+    return m
+
+
+gold = mat((1, .76, .36), 1, .17)
+gold_satin = mat((.95, .68, .3), 1, .36)
+emaille = mat((.016, .014, .045), 0, .62)
+teile = []
+
+# Muenze: Scheibe + erhabener Rand (vorne zur Kamera = -y)
+bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=.94, depth=.16, location=(0, 0, 0), rotation=(math.pi / 2, 0, 0))
+o = bpy.context.object; o.data.materials.append(gold_satin); bpy.ops.object.shade_smooth()
+b = o.modifiers.new('b', 'BEVEL'); b.width = .035; b.segments = 5; teile.append(o)
+bpy.ops.mesh.primitive_cylinder_add(vertices=128, radius=.8, depth=.02, location=(0, -.08, 0), rotation=(math.pi / 2, 0, 0))
+o = bpy.context.object; o.data.materials.append(emaille); bpy.ops.object.shade_smooth(); teile.append(o)
+for r, d in ((.86, .05), (.76, .016)):
+    bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=d, major_segments=128, minor_segments=16, location=(0, -.085, 0), rotation=(math.pi / 2, 0, 0))
+    o = bpy.context.object; o.data.materials.append(gold); bpy.ops.object.shade_smooth(); teile.append(o)
+
+Y = -.1   # Ebene des Zeichens vor der Emaille
+D = .064  # Strichstaerke (am Handy ~30 px gross: kraeftig genug)
+
+
+def linie(pkt, zu=False, d=D):
+    cu = bpy.data.curves.new('l', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = d; cu.bevel_resolution = 8; cu.use_fill_caps = True
+    sp = cu.splines.new('POLY'); sp.points.add(len(pkt) - 1); sp.use_cyclic_u = zu
+    for q, (x, z) in zip(sp.points, pkt):
+        q.co = (x, Y, z, 1)
+    o = bpy.data.objects.new('l', cu); sc.collection.objects.link(o); o.data.materials.append(gold); teile.append(o)
+
+
+def kreis(cx, cz, r, von=0, bis=360, n=96):
+    zu = (bis - von) >= 360
+    m = n if zu else n + 1
+    return [(cx + r * math.cos(math.radians(von + (bis - von) * k / n)), cz + r * math.sin(math.radians(von + (bis - von) * k / n))) for k in range(m)], zu
+
+
+def punkt(x, z, r):
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=(x, Y, z)); o = bpy.context.object
+    o.data.materials.append(gold); bpy.ops.object.shade_smooth(); teile.append(o)
+
+
+if ART == 'stern':      # Fokus: Achtstrahl-Stern (Polarstern)
+    p = []
+    for k in range(16):
+        w = math.pi / 2 - k * math.pi / 8
+        r = (.58 if k % 4 == 0 else .4) if k % 2 == 0 else .15
+        p.append((r * math.cos(w), r * math.sin(w)))
+    linie(p, True, .05); punkt(0, 0, .08)
+elif ART == 'venus':    # Liebe: Venus
+    linie(*kreis(0, .17, .26)); linie([(0, -.09), (0, -.58)]); linie([(-.19, -.36), (.19, -.36)])
+elif ART == 'sonne':    # Beruf / Lebensweg: Sonne
+    linie(*kreis(0, 0, .4)); punkt(0, 0, .1)
+elif ART == 'mond':     # Ritual: Mondsichel
+    R, cx2, r2 = .44, .2, .36
+    aussen = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in range(40, 321, 4)]
+    aussen = [p for p in aussen if (p[0] - cx2) ** 2 + p[1] ** 2 >= r2 * r2 - 1e-6]
+    innen = [(cx2 + r2 * math.cos(math.radians(a)), r2 * math.sin(math.radians(a))) for a in range(330, 29, -4)]
+    innen = [p for p in innen if p[0] ** 2 + p[1] ** 2 <= R * R + 1e-6]
+    linie(aussen + innen, True, .058)
+elif ART == 'trigon':   # Harmonie: Trigon
+    linie([(.5 * math.cos(math.radians(90 + 120 * k)), .5 * math.sin(math.radians(90 + 120 * k)) - .06) for k in range(3)], True)
+elif ART == 'quadrat':  # Spannung: Quadrat
+    a = .36; linie([(-a, -a), (a, -a), (a, a), (-a, a)], True)
+elif ART == 'ringe':    # Magnetismus: zwei verbundene Ringe
+    linie(*kreis(-.17, 0, .3)); linie(*kreis(.17, 0, .3))
+elif ART == 'merkur':   # Dialog: Merkur
+    linie(*kreis(0, .06, .21)); linie(*kreis(0, .43, .17, 200, 340, 40)); linie([(0, -.15), (0, -.6)]); linie([(-.16, -.4), (.16, -.4)])
+else:
+    raise SystemExit('unbekannt: ' + ART)
+
+bpy.context.view_layer.update()
+from mathutils import Matrix
+dreh = Matrix.Rotation(math.radians(-16), 4, 'Z') @ Matrix.Rotation(math.radians(-12), 4, 'X')
+for o in teile:
+    o.matrix_world = dreh @ o.matrix_world
+
+w = bpy.data.worlds.new('w'); sc.world = w; w.use_nodes = True
+bg = next(x for x in w.node_tree.nodes if x.type == 'BACKGROUND'); bg.inputs[0].default_value = (.06, .04, .1, 1); bg.inputs[1].default_value = 1
+for ort, st, gr, fa in (((-3.5, -6, 3.5), 800, 3, (1, .9, .76)), ((4.5, -3, -1), 120, 2, (.66, .5, 1)), ((3, -3, 4), 320, 1.5, (1, .85, .7))):
+    l = bpy.data.lights.new('l', 'AREA'); l.energy = st; l.shape = 'DISK'; l.size = gr; l.color = fa
+    o = bpy.data.objects.new('l', l); sc.collection.objects.link(o); o.location = ort
+    o.rotation_euler = (-Vector(ort)).to_track_quat('-Z', 'Y').to_euler()
+c = bpy.data.cameras.new('c'); c.type = 'ORTHO'; c.ortho_scale = 2.08
+o = bpy.data.objects.new('c', c); sc.collection.objects.link(o); o.location = (0, -10, 0)
+o.rotation_euler = (Vector((0, 0, 0)) - o.location).to_track_quat('-Z', 'Y').to_euler(); sc.camera = o
+sc.render.engine = 'CYCLES'; sc.cycles.samples = SA; sc.cycles.use_denoising = True
+sc.render.film_transparent = True; sc.render.resolution_x = sc.render.resolution_y = B
+sc.view_settings.view_transform = 'AgX'; sc.view_settings.look = 'AgX - Medium High Contrast'
+sc.render.filepath = Z
+bpy.ops.render.render(write_still=True)
