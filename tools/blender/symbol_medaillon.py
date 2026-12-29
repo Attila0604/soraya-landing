@@ -201,6 +201,18 @@ elif ART == 'sanduhr':  # Profil: Geburtsdaten (Sanduhr mit Stern)
     linie([(-.2, .36), (-.2, .26), (0, .02), (.2, .26), (.2, .36)], False, .046)
     linie([(-.2, -.36), (-.2, -.26), (0, -.02), (.2, -.26), (.2, -.36)], False, .046)
     punkt(0, -.27, .07); punkt(0, .2, .035)
+elif ART == 'brief':    # Partner: einladen (Brief mit Stern-Siegel)
+    linie([(-.42, .26), (.42, .26), (.42, -.26), (-.42, -.26)], True, .05)
+    linie([(-.42, .26), (0, .04), (.42, .26)], False, .046)
+    stern = []
+    for k in range(10):
+        r = .1 if k % 2 == 0 else .042; w = math.radians(90 + k * 36)
+        stern.append((r * math.cos(w), -.12 + r * math.sin(w)))
+    linie(stern, True, .03)
+elif ART == 'person':   # Partner: zweite Person anlegen (Buste mit Plus)
+    linie(*kreis(-.08, .14, .15))
+    linie([(-.08 + .3 * math.cos(math.radians(a)), -.36 + .3 * math.sin(math.radians(a))) for a in range(10, 171, 5)], False, .056)
+    linie([(.3, .24), (.3, .0)], False, .05); linie([(.18, .12), (.42, .12)], False, .05)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 else:
