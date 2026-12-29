@@ -1250,9 +1250,14 @@
     .zk{flex-direction:row; justify-content:center; gap:6px; padding:8px 4px; min-height:48px}
     .zk small{display:none}
     .zk-sym{font-size:19px} .zk b{font-size:16px; overflow-wrap:normal}
-    .cta .sigil-lg{display:none}
+    .cta .sigil-lg{width:96px}
   }
   @media (max-width:380px){ .phone:not(.spielt) .screen{aspect-ratio:9/14.2} .zk b{font-size:15px} .zk{gap:4px} .showcase .feat h3{font-size:17.5px} }
+  /* Blender: Gold-Muenzen fuer die Versprechen, 3D-Portal im Schluss-Aufruf */
+  .werte .wert-med{width:44px; height:44px; margin:0; flex:none; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+  .cta .cta-portal{width:120px; height:auto; filter:drop-shadow(0 10px 26px rgba(0,0,0,.5))}
+  @media (prefers-reduced-motion:no-preference){ .cta .cta-portal{animation:ctaSchweben 6s ease-in-out infinite} }
+  @keyframes ctaSchweben{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 </style>
 <script defer src="/mond3d.js"></script>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
@@ -1520,7 +1525,7 @@
 <section class="block" id="download">
   <div class="wrap">
     <div class="cta reveal">
-      <img class="sigil-lg" src="/brand/zeichen.svg" alt="" width="64" height="61">
+      <img class="sigil-lg cta-portal" src="/brand/portal-3d.webp" alt="" width="120" height="110" loading="lazy" decoding="async">
       <h2 data-t="cta.head">Az égbolt vár rád.</h2>
       <div class="stores">
         <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.sorayaluxuryastroguide.app.twa&amp;hl=hu" aria-label="Letöltés a Google Playről" data-t-aria="store.play.aria">
@@ -1536,9 +1541,9 @@
       <p class="alt-link fuer-android" data-t="alt.ios">iPhone-od van? <a href="https://app.sorayaluxuryastroguide.com/?lang=hu">Nyisd meg a Sorayát a böngészőben ›</a></p>
       <p class="alt-link fuer-ios" data-t="alt.android">Androidod van? <a href="https://play.google.com/store/apps/details?id=com.sorayaluxuryastroguide.app.twa&amp;hl=hu">Töltsd le a Google Playről ›</a></p>
       <ul class="werte" id="versprechen" aria-label="A mi ígéretünk" data-t-aria="w.titel">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5 9 8.5l3.7 6 2.6-3.8 6.2 8.8z"/><path d="m7.4 11.2 1.6.9 1.4-1"/><circle cx="17.5" cy="5.5" r="1.6"/></svg><b data-t="w.1h">Tirolban készült</b></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 19 6v5.5c0 4.3-3 7.8-7 9-4-1.2-7-4.7-7-9V6z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><b data-t="w.2h">Reklámok és külső nyomkövetők nélkül</b></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="4.5" width="14" height="10" rx="1.5"/><path d="M6.5 18.5h6M9.5 14.5v4"/><rect x="15.5" y="9" width="6" height="11" rx="1.5"/><path d="M17.8 17.6h1.4"/></svg><b data-t="w.3h">Minden eszközön</b></li>
+      <li><img class="wert-med" src="/brand/werte/berg.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><b data-t="w.1h">Tirolban készült</b></li>
+      <li><img class="wert-med" src="/brand/werte/schild.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><b data-t="w.2h">Reklámok és külső nyomkövetők nélkül</b></li>
+      <li><img class="wert-med" src="/brand/werte/geraete.webp" alt="" width="56" height="56" loading="lazy" decoding="async"><b data-t="w.3h">Minden eszközön</b></li>
     </ul>
     </div>
   </div>

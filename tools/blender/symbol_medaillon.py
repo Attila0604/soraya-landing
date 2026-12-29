@@ -171,6 +171,20 @@ elif ART == 'monat':    # Horoskop Monat: Dreifach-Mond (zunehmend - voll - abne
     linie(*kreis(0, 0, .16))
     linie(sichel(-.34, .16, 1), True, .05)
     linie(sichel(.34, .16, -1), True, .05)
+elif ART == 'berg':     # Landing: Entwickelt in Tirol (Berge mit Stern)
+    linie([(-.46, -.26), (-.16, .2), (.02, -.06), (.18, .14), (.46, -.26)])
+    linie([(-.46, -.26), (.46, -.26)], False, .05)
+    punkt(.26, .36, .065)
+elif ART == 'schild':   # Landing: ohne Werbung und Tracker (Schild mit Haken)
+    rand = [(0, .44), (.34, .3), (.34, .02)] + glatt([(.34, .02), (.2, -.26), (0, -.42)], 6)[1:] + glatt([(0, -.42), (-.2, -.26), (-.34, .02)], 6)[1:] + [(-.34, .3)]
+    linie(rand, True)
+    linie([(-.14, -.01), (-.03, -.12), (.16, .1)], False, .056)
+elif ART == 'geraete':  # Landing: auf jedem Geraet (Bildschirm + Handy)
+    linie([(-.44, .3), (.16, .3), (.16, -.12), (-.44, -.12)], True, .05)
+    linie([(-.2, -.12), (-.2, -.26), (-.08, -.26)], False, .05)
+    linie([(-.3, -.26), (.02, -.26)], False, .05)
+    linie([(.22, .14), (.44, .14), (.44, -.3), (.22, -.3)], True, .05)
+    punkt(.33, -.22, .03)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 else:
