@@ -132,6 +132,21 @@ elif ART == 'neptun':
     linie(glatt([(-.36, .46), (-.32, .14), (-.18, -.04), (0, -.08), (.18, -.04), (.32, .14), (.36, .46)])); linie([(0, .48), (0, -.56)]); linie([(-.2, -.34), (.2, -.34)])
 elif ART == 'pluto':
     linie(*kreis(0, .3, .14)); linie(*kreis(0, .26, .3, 200, 340, 48)); linie([(0, -.04), (0, -.58)]); linie([(-.18, -.34), (.18, -.34)])
+elif ART == 'portal':   # Soraya: Art-deco-Bogen mit Mondsichel und Stern (Logo)
+    bw, uz, oz = .34, -.5, .14
+    linie([(-bw, uz)] + kreis(0, oz, bw, 180, 0, 48)[0] + [(bw, uz)], d=.05)
+    linie([(-bw - .1, uz), (bw + .1, uz)], d=.05)
+    R, cx2, r2, mz = .17, .08, .14, .2
+    aussen = [(R * math.cos(math.radians(a)), mz + R * math.sin(math.radians(a))) for a in range(40, 321, 5)]
+    aussen = [q for q in aussen if (q[0] - cx2) ** 2 + (q[1] - mz) ** 2 >= r2 * r2 - 1e-6]
+    innen = [(cx2 + r2 * math.cos(math.radians(a)), mz + r2 * math.sin(math.radians(a))) for a in range(330, 29, -5)]
+    innen = [q for q in innen if q[0] ** 2 + (q[1] - mz) ** 2 <= R * R + 1e-6]
+    linie(aussen + innen, True, .036)
+    st = []
+    for k in range(8):
+        w = math.pi / 2 - k * math.pi / 4; r = .15 if k % 2 == 0 else .045
+        st.append((r * math.cos(w), -.24 + r * math.sin(w)))
+    linie(st, True, .03)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 else:
