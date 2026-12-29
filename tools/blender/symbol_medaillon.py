@@ -213,6 +213,27 @@ elif ART == 'person':   # Partner: zweite Person anlegen (Buste mit Plus)
     linie(*kreis(-.08, .14, .15))
     linie([(-.08 + .3 * math.cos(math.radians(a)), -.36 + .3 * math.sin(math.radians(a))) for a in range(10, 171, 5)], False, .056)
     linie([(.3, .24), (.3, .0)], False, .05); linie([(.18, .12), (.42, .12)], False, .05)
+elif ART == 'rad':      # Analyse: Dein Himmelsbild (Tierkreis-Rad mit 12 Speichen)
+    linie(*kreis(0, 0, .42)); linie(*kreis(0, 0, .26), d=.04)
+    for k in range(12):
+        w = math.radians(k * 30 + 15)
+        linie([(.26 * math.cos(w), .26 * math.sin(w)), (.42 * math.cos(w), .42 * math.sin(w))], False, .03)
+    linie([(-.26, 0), (.26, 0)], False, .03); linie([(0, -.26), (0, .26)], False, .022)
+    punkt(0, 0, .06)
+elif ART == 'bahnen':   # Analyse: Planeten & Haeuser (Sonne mit zwei Bahnen und Planeten)
+    punkt(0, 0, .1)
+    linie(*kreis(0, 0, .24), d=.034); linie(*kreis(0, 0, .42), d=.034)
+    punkt(.24 * math.cos(math.radians(40)), .24 * math.sin(math.radians(40)), .055)
+    punkt(.42 * math.cos(math.radians(205)), .42 * math.sin(math.radians(205)), .07)
+elif ART == 'waage':    # Analyse: Harmonie & Balance (Waage)
+    linie([(0, -.36), (0, .34)], False, .05)
+    linie([(-.38, .22), (.38, .22)], False, .05)
+    punkt(0, .38, .05)
+    linie([(-.2, -.38), (.2, -.38)], False, .05)
+    for sx in (-1, 1):
+        x = .3 * sx
+        linie([(x, .22), (x - .13, -.04)], False, .026); linie([(x, .22), (x + .13, -.04)], False, .026)
+        linie([(x - .16 + .32 * k / 16, -.04 - .1 * math.sin(math.pi * k / 16)) for k in range(17)], False, .04)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 else:
