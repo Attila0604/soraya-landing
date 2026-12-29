@@ -611,6 +611,8 @@
   .licht .sym{width:66px; height:66px; margin:0 auto 4px; display:grid; place-items:center; border-radius:50%;
     border:1px solid var(--gold-dim); background:radial-gradient(circle, rgba(201,168,106,.16), transparent 70%)}
   .licht .zeichen{font-size:30px; margin:2px 0}
+  .licht .sym.med{width:78px; height:78px; border:0; background:none}
+  .licht .sym.med img{width:78px; height:78px; display:block; filter:drop-shadow(0 8px 18px rgba(0,0,0,.5))}
   .licht .elem{margin-top:10px}
   .erg-hinweis{font-size:13px; line-height:1.5; color:var(--mist-dim); margin:0 0 14px; text-align:center}
   .erg-hinweis button{background:none; border:0; padding:0; font:inherit; color:var(--gold-soft); border-bottom:1px solid var(--gold-dim); cursor:pointer}
@@ -2399,7 +2401,7 @@
         .then(function(a){
           var el = function(pt){ return pt.element_de ? ((ELEMENT[lang] || {})[pt.element_de] || pt.element_de) : ""; };
           function licht(sym, was, sinn, pt){
-            return '<div class="licht"><div class="sym">' + glyph(pt.sign) + '</div><div class="was">' + sym + " " + esc(was) + '</div><div class="zeichen">' +
+            return '<div class="licht"><div class="sym med"><img src="/brand/zeichen-3d/klein/' + String(pt.sign || "").toLowerCase() + '.webp" alt="" width="72" height="72" decoding="async"></div><div class="was">' + sym + " " + esc(was) + '</div><div class="zeichen">' +
               esc(name(pt.sign)) + '</div><div class="klein">' + esc(sinn) + "</div>" + (el(pt) ? '<div class="elem">' + esc(el(pt)) + "</div>" : "") + "</div>";
           }
           function unsicher(pt, key, de){
