@@ -33,6 +33,18 @@ const HOME = { de: "/", en: "/en", hu: "/hu", it: "/it" };
 const HUB = { de: "/sternzeichen", en: "/en/zodiac", hu: "/hu/csillagjegyek", it: "/it/segni-zodiacali" };
 
 const KEYS = ["Ari", "Tau", "Gem", "Can", "Leo", "Vir", "Lib", "Sco", "Sag", "Cap", "Aqu", "Pis"];
+// Gold-Muenzen (Blender, tools/blender/symbol_medaillon.py) fuer Element, Qualitaet und Herrscher je Zeichen
+const FAKT_MUENZE = {
+  element: ["feuer", "erde", "luft", "wasser"],
+  modalitaet: ["kardinal", "fix", "beweglich"],
+  herrscher: ["mars", "venus", "merkur", "mond", "sonne", "merkur", "venus", "pluto", "jupiter", "saturn", "uranus", "neptun"],
+};
+// "Pluto (traditionell Mars)" -> Hauptplanet gross, Klammer klein darunter (passt auch auf schmale Handys)
+const herrscherHtml = (t) => { const m = /^(.*?)\s*(\(.*\))$/.exec(t); return m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(t); };
+const faktMuenze = (art, i) => {
+  const n = art === "herrscher" ? FAKT_MUENZE.herrscher[i] : FAKT_MUENZE[art][art === "element" ? i % 4 : i % 3];
+  return `<img class="fakt-med" src="/brand/fakten/${n}.webp" alt="" width="48" height="48" loading="lazy" decoding="async">`;
+};
 const GLYPH = "♈♉♊♋♌♍♎♏♐♑♒♓";
 const SLUG = {
   de: ["widder", "stier", "zwillinge", "krebs", "loewe", "jungfrau", "waage", "skorpion", "schuetze", "steinbock", "wassermann", "fische"],
@@ -584,6 +596,9 @@ const CSS = `
   .fakt{padding:11px 8px 10px;border-radius:14px}
   .fakt dt{font-size:9px;margin-bottom:4px}
   .fakt dd{font-size:16.5px}
+  .fakt-med{display:block;width:48px;height:48px;margin:0 auto 8px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}
+  @media (max-width:420px){.fakt-med{width:40px;height:40px;margin-bottom:6px}}
+  @media (max-width:380px){.fakten{gap:6px}.fakt{padding:10px 5px 9px}.fakt dd small{overflow-wrap:anywhere;hyphens:auto}}
   @media (max-width:720px){.fakten{grid-template-columns:repeat(3,minmax(0,1fr))}.fakt:first-child{grid-column:auto}}
   .horo p.kurz{--zeilen:2}
   html.js .horo .kurz.zu~.tipp{display:none}
@@ -869,9 +884,9 @@ ${krumen(l, teile)}
   ${kurzMehr(l, [d.intro], { min: 0, max: 0, cls: "intro", minRest: 30 })}
 </header>
 <dl class="fakten">
-  <div class="fakt"><dt>${esc(u.element)}</dt><dd>${esc(d.element)}</dd></div>
-  <div class="fakt"><dt>${esc(u.modalitaet)}</dt><dd>${esc(d.modalitaet)}</dd></div>
-  <div class="fakt"><dt>${esc(u.herrscher)}</dt><dd>${esc(d.herrscher)}</dd></div>
+  <div class="fakt">${faktMuenze("element", i)}<dt>${esc(u.element)}</dt><dd>${esc(d.element)}</dd></div>
+  <div class="fakt">${faktMuenze("modalitaet", i)}<dt>${esc(u.modalitaet)}</dt><dd>${esc(d.modalitaet)}</dd></div>
+  <div class="fakt">${faktMuenze("herrscher", i)}<dt>${esc(u.herrscher)}</dt><dd>${herrscherHtml(d.herrscher)}</dd></div>
 </dl>
 <div class="lese">
 <section class="karte horo-karte" id="heute" aria-labelledby="heuteTitel">
