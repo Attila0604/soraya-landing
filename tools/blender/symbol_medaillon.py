@@ -1,5 +1,5 @@
 """Seriöse Symbol-Medaillons (Horoskop- und Partner-Zeilen), transparent:
-symbol_medaillon.py <ziel.png> <kante> <samples> <stern|venus|sonne|mond|trigon|quadrat|ringe|merkur>
+symbol_medaillon.py <ziel.png> <kante> <samples> <stern|venus|sonne|mond|trigon|quadrat|ringe|merkur|jupiter|saturn|eins|zwei|drei>
 Goldene Münze mit erhabenem Rand, Spiegel aus dunkler Nacht-Emaille, darauf ein klassisches Zeichen als polierte Goldlinie."""
 import bpy, math, sys
 from mathutils import Vector
@@ -50,6 +50,25 @@ def kreis(cx, cz, r, von=0, bis=360, n=96):
     return [(cx + r * math.cos(math.radians(von + (bis - von) * k / n)), cz + r * math.sin(math.radians(von + (bis - von) * k / n))) for k in range(m)], zu
 
 
+def glatt(pkt, n=10):
+    """Catmull-Rom: weiche Kurve durch die Punkte (fuer Jupiter/Saturn)."""
+    p = [pkt[0]] + list(pkt) + [pkt[-1]]; aus = []
+    for i in range(1, len(p) - 2):
+        p0, p1, p2, p3 = p[i - 1], p[i], p[i + 1], p[i + 2]
+        for k in range(n):
+            t = k / n; t2 = t * t; t3 = t2 * t
+            aus.append(tuple(.5 * (2 * p1[j] + (-p0[j] + p2[j]) * t + (2 * p0[j] - 5 * p1[j] + 4 * p2[j] - p3[j]) * t2 + (-p0[j] + 3 * p1[j] - 3 * p2[j] + p3[j]) * t3) for j in (0, 1)))
+    aus.append(pkt[-1]); return aus
+
+
+def roemisch(n):
+    """I, II, III mit Serifen (Themen im Jahreshoroskop)."""
+    xs = {1: [0], 2: [-.13, .13], 3: [-.24, 0, .24]}[n]; h = .34
+    for x in xs:
+        linie([(x, -h), (x, h)])
+    linie([(xs[0] - .12, h), (xs[-1] + .12, h)]); linie([(xs[0] - .12, -h), (xs[-1] + .12, -h)])
+
+
 def punkt(x, z, r):
     bpy.ops.mesh.primitive_uv_sphere_add(radius=r, location=(x, Y, z)); o = bpy.context.object
     o.data.materials.append(gold); bpy.ops.object.shade_smooth(); teile.append(o)
@@ -81,6 +100,13 @@ elif ART == 'ringe':    # Magnetismus: zwei verbundene Ringe
     linie(*kreis(-.17, 0, .3)); linie(*kreis(.17, 0, .3))
 elif ART == 'merkur':   # Dialog: Merkur
     linie(*kreis(0, .06, .21)); linie(*kreis(0, .43, .17, 200, 340, 40)); linie([(0, -.15), (0, -.6)]); linie([(-.16, -.4), (.16, -.4)])
+elif ART == 'jupiter':  # Sternstunden: Jupiter (Glueck, Wachstum)
+    linie(glatt([(-.36, .3), (-.25, .42), (-.1, .41), (-.03, .28), (-.09, .13), (-.22, 0), (-.36, -.12)]) + [(.38, -.12)]); linie([(.18, .44), (.18, -.48)])
+elif ART == 'saturn':   # Hier langsamer: Saturn (Geduld, Struktur)
+    linie([(-.14, .5), (-.14, -.04)]); linie([(-.32, .32), (.04, .32)])
+    linie(glatt([(-.14, .06), (-.02, .18), (.13, .17), (.23, .04), (.21, -.14), (.12, -.3), (.1, -.42), (.18, -.5), (.29, -.48)]))
+elif ART in ('eins', 'zwei', 'drei'):
+    roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 else:
     raise SystemExit('unbekannt: ' + ART)
 
