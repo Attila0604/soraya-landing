@@ -147,6 +147,30 @@ elif ART == 'portal':   # Soraya: Art-deco-Bogen mit Mondsichel und Stern (Logo)
         w = math.pi / 2 - k * math.pi / 4; r = .15 if k % 2 == 0 else .045
         st.append((r * math.cos(w), -.24 + r * math.sin(w)))
     linie(st, True, .03)
+elif ART == 'tag':      # Horoskop Tag: Sonne ueber dem Horizont
+    linie([(-.46, -.16), (.46, -.16)])
+    linie(*kreis(0, -.16, .24, 0, 180, 48))
+    for w in (20, 55, 90, 125, 160):
+        c, s_ = math.cos(math.radians(w)), math.sin(math.radians(w))
+        linie([(.34 * c, -.16 + .34 * s_), (.46 * c, -.16 + .46 * s_)], False, .05)
+elif ART == 'woche':    # Horoskop Woche: sieben Tage als Perlen im Bogen, der mittlere groesser
+    for k in range(7):
+        w = math.radians(198 - k * 36)
+        punkt(.38 * math.cos(w), .38 * math.sin(w) - .06, .08 if k == 3 else .056)
+    punkt(0, -.06, .05)
+elif ART == 'monat':    # Horoskop Monat: Dreifach-Mond (zunehmend - voll - abnehmend)
+    def sichel(ox, R, richtung):
+        cx2, r2 = .455 * R * richtung, .82 * R
+        aus = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in range(0, 361, 4)]
+        aus = [p for p in aus if (p[0] - cx2) ** 2 + p[1] ** 2 >= r2 * r2 - 1e-6]
+        aus.sort(key=lambda p: math.atan2(p[1], -richtung * p[0]) if True else 0)
+        inn = [(cx2 + r2 * math.cos(math.radians(a)), r2 * math.sin(math.radians(a))) for a in range(0, 361, 4)]
+        inn = [p for p in inn if p[0] ** 2 + p[1] ** 2 <= R * R + 1e-6]
+        inn.sort(key=lambda p: -math.atan2(p[1], -richtung * p[0]))
+        return [(ox + x, z) for x, z in aus + inn]
+    linie(*kreis(0, 0, .16))
+    linie(sichel(-.34, .16, 1), True, .05)
+    linie(sichel(.34, .16, -1), True, .05)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 else:
