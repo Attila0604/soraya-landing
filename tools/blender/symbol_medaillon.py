@@ -256,6 +256,44 @@ elif ART == 'menschen':  # App Home: Deine Menschen (zwei Buesten)
         linie(*kreis(x, y, r))
         mz = y - r - .05 - b
         linie([(x + b * math.cos(math.radians(a)), mz + b * math.sin(math.radians(a))) for a in range(14, 167, 5)], False, .05)
+elif ART == 'fernrohr':  # App Home: Der Himmel heute (Fernrohr auf Dreibein mit Stern)
+    w = math.radians(32); ux, uy = math.cos(w), math.sin(w); nx, ny = -uy, ux
+    def rohr(a0, a1, r0, r1):
+        linie([(a0 * ux + r0 * nx, a0 * uy + r0 * ny - .02), (a1 * ux + r1 * nx, a1 * uy + r1 * ny - .02),
+               (a1 * ux - r1 * nx, a1 * uy - r1 * ny - .02), (a0 * ux - r0 * nx, a0 * uy - r0 * ny - .02)], True, .036)
+    rohr(-.4, .1, .055, .075); rohr(.1, .36, .095, .095)
+    for fx in (-.24, 0, .2):
+        linie([(-.06 * ux, -.06 * uy - .08), (fx, -.5)], False, .034)
+    p = []
+    for k in range(8):
+        r = .1 if k % 2 == 0 else .035; ww = math.pi / 2 - k * math.pi / 4
+        p.append((.3 + r * math.cos(ww), .46 + r * math.sin(ww)))
+    linie(p, True, .028)
+elif ART == 'monate':    # App Jahr: Monat fuer Monat (Kranz aus 12 Perlen)
+    for k in range(12):
+        ww = math.pi / 2 - k * math.pi / 6
+        punkt(.4 * math.cos(ww), .4 * math.sin(ww), .075 if k == 0 else .045)
+    R, cx2, r2 = .22, .1, .18
+    aussen = [(R * math.cos(math.radians(a)), R * math.sin(math.radians(a))) for a in range(40, 321, 4)]
+    aussen = [p for p in aussen if (p[0] - cx2) ** 2 + p[1] ** 2 >= r2 * r2 - 1e-6]
+    innen = [(cx2 + r2 * math.cos(math.radians(a)), r2 * math.sin(math.radians(a))) for a in range(330, 29, -4)]
+    innen = [p for p in innen if p[0] ** 2 + p[1] ** 2 <= R * R + 1e-6]
+    linie(aussen + innen, True, .04)
+elif ART == 'feder':     # App Analyse: Deutung (Schreibfeder)
+    a0, a1 = (-.3, -.42), (.3, .48)
+    def bogen(seite):
+        pts = []
+        for i in range(21):
+            t = i / 20; x = a0[0] + (a1[0] - a0[0]) * t; y = a0[1] + (a1[1] - a0[1]) * t
+            bauch = math.sin(math.pi * t ** .8) * .2 * seite
+            pts.append((x - .85 * bauch, y + .53 * bauch))
+        return pts
+    linie(bogen(1), False, .036); linie(bogen(-1), False, .036)
+    linie([(-.36, -.52), (.22, .36)], False, .03)
+    for t in (.3, .44, .58, .72):
+        x, y = -.36 + .58 * t, -.52 + .88 * t
+        linie([(x, y), (x - .1, y + .03)], False, .022); linie([(x + .02, y - .03), (x + .12, y - .06)], False, .022)
+    linie([(-.5, -.56), (-.14, -.56)], False, .03)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 elif ART == 'vier':     # IV mit Serifen (vierte Folie im Karussell des Agenten)
