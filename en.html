@@ -324,13 +324,23 @@
     font-size:10px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold)}
   .jahr-hinweis a{color:var(--gold-soft); white-space:nowrap}
   .hh-titel{margin:0 0 10px; font-size:14px; letter-spacing:.02em; color:var(--champagne, #E7D3A1)}
-  .hh-zeichen{display:grid; grid-template-columns:repeat(6, 1fr); gap:8px}
+  .hh-zeichen{display:grid; grid-template-columns:repeat(6, minmax(0, 1fr)); gap:8px}
   .hh-zeichen button{all:unset; box-sizing:border-box; cursor:pointer; display:flex; flex-direction:column; align-items:center; justify-content:center;
     min-height:52px; border-radius:14px; border:1px solid rgba(201,162,75,.38); background:rgba(201,162,75,.06); color:#F4EEDD; transition:background .15s, border-color .15s}
   .hh-zeichen button .z{font-family:"SorayaZeichen", "Cormorant Garamond", serif; font-size:22px; line-height:1; color:#E7D3A1}
   .hh-zeichen button small{font-size:10px; margin-top:4px; color:rgba(244,238,221,.72); max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; padding:0 2px}
   .hh-zeichen button:hover,.hh-zeichen button:focus-visible{background:rgba(201,162,75,.16); border-color:#C9A24B}
   .hh-zeichen button:focus-visible{outline:2px solid #E7D3A1; outline-offset:2px}
+  .hh-zeichen button .hh-med{display:block; width:28px; height:28px; filter:drop-shadow(0 3px 6px rgba(0,0,0,.5)); transition:transform .25s ease}
+  .hh-zeichen button:hover .hh-med,.hh-zeichen button:focus-visible .hh-med{transform:scale(1.08)}
+  .hh-zeichen button{padding:4px 0 5px}
+  /* 4 Spalten, damit lange Namen (Wassermann, Capricorno, Sagittarius) ganz hineinpassen */
+  .hh-zeichen button{min-width:0}
+  .hh-zeichen{grid-template-columns:repeat(4, minmax(0, 1fr))}
+  .hh-zeichen button small{letter-spacing:-.01em}
+  @media (max-width:340px){.hh-zeichen{gap:6px} #hhZeichen button small{font-size:11.5px; letter-spacing:-.025em; padding:0 1px}}
+  .hh-zeichen button .hh-med+small,.hh-zeichen button small{margin-top:3px}
+  @media (prefers-reduced-motion: reduce){.hh-zeichen button .hh-med{transition:none}}
   .try-link{display:inline-flex; align-items:center; gap:8px; margin-top:22px; padding:11px 20px; font-size:14px; font-weight:500; line-height:1.35;
     color:var(--gold-soft); border:1px solid var(--gold-dim); border-radius:var(--r-pill); background:rgba(201,168,106,.07); transition:.25s}
   .try-link:hover{border-color:var(--gold-soft); background:rgba(201,168,106,.13)}
@@ -2487,7 +2497,9 @@
     var hh = document.getElementById("hhZeichen");
     if (hh && chips) {
       document.documentElement.classList.add("mit-hero-horo");
-      hh.innerHTML = KEYS.map(function(k){ return '<button type="button" data-hh="' + k + '"><span class="z" aria-hidden="true">' + glyph(k) + "</span><small>" + esc(name(k)) + "</small></button>"; }).join("");
+      hh.innerHTML = KEYS.map(function(k){ return '<button type="button" data-hh="' + k + '"><span class="z" aria-hidden="true"><img class="hh-med" src="/brand/zeichen-3d/klein/' + k.toLowerCase() + '.webp" alt="" width="28" height="28" decoding="async"></span><small>' + esc(name(k)) + "</small></button>"; }).join("");
+      // 3D-Medaillon; fehlt das Bild, bleibt das Zeichen
+      hh.querySelectorAll("img.hh-med").forEach(function(im){ im.addEventListener("error", function(){ var b = im.closest("[data-hh]"); im.parentNode.textContent = glyph(b.getAttribute("data-hh")); }); });
       hh.addEventListener("click", function(ev){
         var b = ev.target.closest("[data-hh]"); if (!b) return;
         var k = b.getAttribute("data-hh"), karte = document.getElementById("tageshoroskop") || chips;
