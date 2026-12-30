@@ -795,6 +795,7 @@
   .am-trio{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:6px; margin-top:2px}
   .am-trio>div{border:1px solid var(--gold-dim); border-radius:12px; padding:8px 3px 7px; text-align:center;
     background:radial-gradient(120% 80% at 50% 0%, rgba(201,168,106,.14), transparent 62%), rgba(20,13,34,.6)}
+  .am-med{display:block; width:28px; height:28px; margin:0 auto; filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
   .am-sym{display:block; font-family:var(--ui); font-size:18px; color:var(--gold-soft); line-height:1.1; text-shadow:0 0 12px rgba(201,168,106,.45)}
   .am-trio b{display:block; font:600 12.5px/1.2 var(--display); color:var(--ink); margin-top:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .am-trio small{display:block; font-size:7.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--mist-dim); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
@@ -1419,9 +1420,9 @@
             <span class="am-eyebrow" data-t="mock.kosmos">Il tuo cosmo</span>
             <div class="am-title" data-t="mock.titel">Soraya ti dà il benvenuto.</div>
             <div class="am-trio">
-              <div><span class="am-sym">♏&#xFE0E;</span><b data-mock-sign="Sco">Scorpione</b><small data-t="js.sonne">Sole</small></div>
-              <div><span class="am-sym">♊&#xFE0E;</span><b data-mock-sign="Gem">Gemelli</b><small data-t="js.mond">Luna</small></div>
-              <div><span class="am-sym">♎&#xFE0E;</span><b data-mock-sign="Lib">Bilancia</b><small data-t="mock.asz">Ascendente</small></div>
+              <div><img class="am-med" src="/brand/zeichen-3d/klein/sco.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><b data-mock-sign="Sco">Scorpione</b><small data-t="js.sonne">Sole</small></div>
+              <div><img class="am-med" src="/brand/zeichen-3d/klein/gem.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><b data-mock-sign="Gem">Gemelli</b><small data-t="js.mond">Luna</small></div>
+              <div><img class="am-med" src="/brand/zeichen-3d/klein/lib.webp" alt="" width="28" height="28" loading="lazy" decoding="async"><b data-mock-sign="Lib">Bilancia</b><small data-t="mock.asz">Ascendente</small></div>
             </div>
             <div class="am-card">
               <span class="am-k" data-t="js.heute">Oggi</span>
@@ -1456,7 +1457,7 @@
         <h2 class="head" data-t="feat.head">Le tue stelle, <span class="gold">lette con chiarezza</span></h2>
         <div class="grid">
           <article class="feat reveal">
-            <div class="ico ico-3d" aria-hidden="true"><img src="/brand/funktionen/radix.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></div>
+            <div class="ico ico-3d" aria-hidden="true"><img src="/brand/funktionen/astrolab.webp" alt="" width="72" height="72" loading="lazy" decoding="async"></div>
             <h3 data-t="f1.h">Tema natale</h3>
           </article>
 
