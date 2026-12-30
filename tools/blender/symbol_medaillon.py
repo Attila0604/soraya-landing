@@ -294,6 +294,27 @@ elif ART == 'feder':     # App Analyse: Deutung (Schreibfeder)
         x, y = -.36 + .58 * t, -.52 + .88 * t
         linie([(x, y), (x - .1, y + .03)], False, .022); linie([(x + .02, y - .03), (x + .12, y - .06)], False, .022)
     linie([(-.5, -.56), (-.14, -.56)], False, .03)
+elif ART == 'pfad':     # App: Erste Schritte (Perlenweg hinauf zu einem Stern)
+    for x, y, r in ((-.4, -.42, .065), (-.22, -.29, .07), (-.06, -.13, .075), (.07, .05, .08)):
+        punkt(x, y, r)
+    p = []
+    for k in range(10):
+        ww = math.pi / 2 - k * math.pi / 5; r = .2 if k % 2 == 0 else .085
+        p.append((.22 + r * math.cos(ww), .3 + r * math.sin(ww)))
+    linie(p, True, .042)
+elif ART == 'handy':    # App: Soraya als App (Handy mit Stern auf dem Bildschirm)
+    w, h, rr = .24, .44, .07
+    pts = []
+    for cx, cy, a0 in ((w - rr, h - rr, 0), (-w + rr, h - rr, 90), (-w + rr, -h + rr, 180), (w - rr, -h + rr, 270)):
+        pts += [(cx + rr * math.cos(math.radians(a0 + t)), cy + rr * math.sin(math.radians(a0 + t))) for t in range(0, 91, 15)]
+    linie(pts, True, .042)
+    linie([(-.06, h - .07), (.06, h - .07)], False, .026)
+    punkt(0, -h + .08, .03)
+    p = []
+    for k in range(8):
+        ww = math.pi / 2 - k * math.pi / 4; r = .14 if k % 2 == 0 else .05
+        p.append((r * math.cos(ww), .02 + r * math.sin(ww)))
+    linie(p, True, .032)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 elif ART == 'vier':     # IV mit Serifen (vierte Folie im Karussell des Agenten)
