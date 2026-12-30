@@ -1094,6 +1094,10 @@
   .horo p.kurz{--zeilen:2}
   html.js .horo .kurz.zu ~ .tipp{display:none}
   .tcard h3{margin-bottom:14px}
+  .tcard h3.mit-muenze{display:flex; align-items:center; gap:12px; line-height:1.15}
+  .tcard h3.mit-muenze span{min-width:0}
+  .tcard .t-muenze{flex:none; width:44px; height:44px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+  @media (max-width:380px){ .tcard .t-muenze{width:38px; height:38px} .tcard h3.mit-muenze{gap:10px} }
   .tcard .hint{margin-bottom:14px}
   /* Deutung: drei knappe Schritte (Titel + Beispiel) */
   .weg li{padding:22px 20px 20px}
@@ -1353,7 +1357,7 @@
     </div>
     <div class="try-grid">
       <form class="tcard reveal" id="vorschauForm" novalidate>
-        <h3 data-t="pv.h">A Nap- és Hold-jegyed</h3>
+        <h3 class="mit-muenze"><img class="t-muenze" src="/brand/probier/sonnemond.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span data-t="pv.h">A Nap- és Hold-jegyed</span></h3>
         <div class="felder">
           <div><label for="pvDatumEin" data-t="pv.datum">Születési dátum</label>
             <input id="pvDatumEin" class="datum-ein" inputmode="numeric" autocomplete="bday" maxlength="11" placeholder="TT.MM.JJJJ" aria-label="Születési dátum" data-t-aria="pv.datum">
@@ -1383,7 +1387,7 @@
         <a class="zum-horo" id="pvZumHoro" href="#tageshoroskop" hidden></a>
       </form>
       <div class="tcard reveal" id="tageshoroskop">
-        <h3 data-t="th.h">A mai horoszkópod</h3>
+        <h3 class="mit-muenze"><img class="t-muenze" src="/brand/probier/tag.webp" alt="" width="44" height="44" loading="lazy" decoding="async"><span data-t="th.h">A mai horoszkópod</span></h3>
         <p class="hint" data-t="th.p">Válaszd ki a csillagjegyedet.</p>
         <div class="chips" id="thZeichen" role="group" aria-label="Csillagjegyek" data-t-aria="th.aria"></div>
         <div class="horo" id="thText" aria-live="polite"><p class="leer" data-t="th.leer">Koppints fent a csillagjegyedre – Soraya elmondja, mit hoz a mai nap.</p></div>
