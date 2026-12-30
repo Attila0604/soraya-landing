@@ -541,6 +541,9 @@
   .faq summary{cursor:pointer; font-family:var(--display); font-size:21px; color:#f4eedd; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:16px}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"+"; color:var(--gold-soft); font-family:var(--ui); font-weight:400}
+  .faq summary{align-items:center; justify-content:flex-start; gap:14px}
+  .faq summary .faq-med{flex:none; width:36px; height:36px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+  .faq summary span{flex:1; min-width:0}
   .faq details[open] summary::after{content:"–"}
   .faq p{margin:10px 0 0; color:var(--mist-dim)}
   .sticky-cta{position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); z-index:50; display:none; transform:translateY(160%);
@@ -1499,11 +1502,11 @@
       <h2 class="head" data-t="faq.head">Good to <span class="gold">know</span></h2>
     </div>
     <div class="faq reveal">
-      <details><summary data-t="faq.1q">Is Soraya free?</summary><p data-t="faq.1a">Yes. You can see your Sun and Moon sign right away, without an account. Birth chart, personal daily horoscope, partner match and chat with Soraya come with a free account.</p></details>
-      <details><summary data-t="faq.2q">Do I need my birth time?</summary><p data-t="faq.2a">No, but it makes the reading more precise: with time and place Soraya also calculates your ascendant and houses.</p></details>
-      <details><summary data-t="faq.3q">What happens to my data?</summary><p data-t="faq.3a">Soraya uses your birth details only for your calculations. You can delete your account with all data at any time.</p></details>
-      <details><summary data-t="faq.7q">How are the readings created?</summary><p data-t="faq.7a">First, Soraya calculates the planetary positions at your birth with astronomical precision (Swiss Ephemeris). From that, an AI writes your personal reading. The texts are meant as an impulse for self-reflection – not as medical, legal or financial advice.</p></details>
-      <details><summary data-t="faq.4q">Is Soraya available for iPhone?</summary><p data-t="faq.4a">Yes. Open Soraya in Safari and tap “Share” → “Add to Home Screen” – it then starts like an app.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/geschenk.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.1q">Is Soraya free?</span></summary><p data-t="faq.1a">Yes. You can see your Sun and Moon sign right away, without an account. Birth chart, personal daily horoscope, partner match and chat with Soraya come with a free account.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/sanduhr.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.2q">Do I need my birth time?</span></summary><p data-t="faq.2a">No, but it makes the reading more precise: with time and place Soraya also calculates your ascendant and houses.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/schild.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.3q">What happens to my data?</span></summary><p data-t="faq.3a">Soraya uses your birth details only for your calculations. You can delete your account with all data at any time.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/rad.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.7q">How are the readings created?</span></summary><p data-t="faq.7a">First, Soraya calculates the planetary positions at your birth with astronomical precision (Swiss Ephemeris). From that, an AI writes your personal reading. The texts are meant as an impulse for self-reflection – not as medical, legal or financial advice.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/geraete.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.4q">Is Soraya available for iPhone?</span></summary><p data-t="faq.4a">Yes. Open Soraya in Safari and tap “Share” → “Add to Home Screen” – it then starts like an app.</p></details>
     </div>
   </div>
 </section>

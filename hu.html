@@ -541,6 +541,9 @@
   .faq summary{cursor:pointer; font-family:var(--display); font-size:21px; color:#f4eedd; font-weight:600; list-style:none; display:flex; justify-content:space-between; gap:16px}
   .faq summary::-webkit-details-marker{display:none}
   .faq summary::after{content:"+"; color:var(--gold-soft); font-family:var(--ui); font-weight:400}
+  .faq summary{align-items:center; justify-content:flex-start; gap:14px}
+  .faq summary .faq-med{flex:none; width:36px; height:36px; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+  .faq summary span{flex:1; min-width:0}
   .faq details[open] summary::after{content:"–"}
   .faq p{margin:10px 0 0; color:var(--mist-dim)}
   .sticky-cta{position:fixed; left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom, 0px)); z-index:50; display:none; transform:translateY(160%);
@@ -1499,11 +1502,11 @@
       <h2 class="head" data-t="faq.head">Jó <span class="gold">tudni</span></h2>
     </div>
     <div class="faq reveal">
-      <details><summary data-t="faq.1q">Ingyenes a Soraya?</summary><p data-t="faq.1a">Igen. A Nap- és Hold-jegyedet azonnal, regisztráció nélkül megnézheted. A születési képletet, a személyes napi horoszkópot, a párkapcsolati összevetést és a beszélgetést Sorayával ingyenes fiókkal kapod meg.</p></details>
-      <details><summary data-t="faq.2q">Szükség van a születési időpontomra?</summary><p data-t="faq.2a">Nem, de pontosabbá teszi az értelmezést: időponttal és hellyel Soraya az aszcendensedet és a házakat is kiszámolja.</p></details>
-      <details><summary data-t="faq.3q">Mi történik az adataimmal?</summary><p data-t="faq.3a">A születési adataidat Soraya csak a számításaidhoz használja. A fiókodat az összes adattal együtt bármikor törölheted.</p></details>
-      <details><summary data-t="faq.7q">Hogyan készülnek az értelmezések?</summary><p data-t="faq.7a">Először Soraya csillagászati pontossággal kiszámolja a születésed pillanatának bolygóállásait (Swiss Ephemeris). Ebből mesterséges intelligencia írja meg a személyes értelmezésedet. A szövegek az önismeretet segítő gondolatébresztők – nem orvosi, jogi vagy pénzügyi tanácsok.</p></details>
-      <details><summary data-t="faq.4q">Van Soraya iPhone-ra is?</summary><p data-t="faq.4a">Igen. Nyisd meg a Sorayát a Safariban, és koppints a „Megosztás” → „Főképernyőhöz adás” lehetőségre – így alkalmazásként indul.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/geschenk.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.1q">Ingyenes a Soraya?</span></summary><p data-t="faq.1a">Igen. A Nap- és Hold-jegyedet azonnal, regisztráció nélkül megnézheted. A születési képletet, a személyes napi horoszkópot, a párkapcsolati összevetést és a beszélgetést Sorayával ingyenes fiókkal kapod meg.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/sanduhr.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.2q">Szükség van a születési időpontomra?</span></summary><p data-t="faq.2a">Nem, de pontosabbá teszi az értelmezést: időponttal és hellyel Soraya az aszcendensedet és a házakat is kiszámolja.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/schild.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.3q">Mi történik az adataimmal?</span></summary><p data-t="faq.3a">A születési adataidat Soraya csak a számításaidhoz használja. A fiókodat az összes adattal együtt bármikor törölheted.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/rad.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.7q">Hogyan készülnek az értelmezések?</span></summary><p data-t="faq.7a">Először Soraya csillagászati pontossággal kiszámolja a születésed pillanatának bolygóállásait (Swiss Ephemeris). Ebből mesterséges intelligencia írja meg a személyes értelmezésedet. A szövegek az önismeretet segítő gondolatébresztők – nem orvosi, jogi vagy pénzügyi tanácsok.</p></details>
+      <details><summary><img class="faq-med" src="/brand/faq/geraete.webp" alt="" width="36" height="36" loading="lazy" decoding="async"><span data-t="faq.4q">Van Soraya iPhone-ra is?</span></summary><p data-t="faq.4a">Igen. Nyisd meg a Sorayát a Safariban, és koppints a „Megosztás” → „Főképernyőhöz adás” lehetőségre – így alkalmazásként indul.</p></details>
     </div>
   </div>
 </section>
