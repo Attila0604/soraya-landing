@@ -236,6 +236,11 @@ elif ART == 'waage':    # Analyse: Harmonie & Balance (Waage)
         linie([(x - .16 + .32 * k / 16, -.04 - .1 * math.sin(math.pi * k / 16)) for k in range(17)], False, .04)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
+elif ART == 'vier':     # IV mit Serifen (vierte Folie im Karussell des Agenten)
+    h = .34
+    linie([(-.25, -h), (-.25, h)])
+    linie([(-.07, h), (.11, -h), (.29, h)], False)
+    linie([(-.37, h), (.41, h)]); linie([(-.37, -h), (-.13, -h)])
 else:
     raise SystemExit('unbekannt: ' + ART)
 
