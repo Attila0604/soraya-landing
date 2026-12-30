@@ -234,6 +234,12 @@ elif ART == 'waage':    # Analyse: Harmonie & Balance (Waage)
         x = .3 * sx
         linie([(x, .22), (x - .13, -.04)], False, .026); linie([(x, .22), (x + .13, -.04)], False, .026)
         linie([(x - .16 + .32 * k / 16, -.04 - .1 * math.sin(math.pi * k / 16)) for k in range(17)], False, .04)
+elif ART == 'geschenk':  # Landing-FAQ: kostenlos (Geschenk mit Schleife)
+    linie([(-.34, .06), (.34, .06), (.34, -.36), (-.34, -.36)], True, .046)
+    linie([(-.4, .06), (-.4, .2), (.4, .2), (.4, .06)], False, .046)
+    linie([(0, .2), (0, -.36)], False, .04)
+    for sx in (-1, 1):
+        linie([(0, .2), (.12 * sx, .36), (.24 * sx, .34), (.2 * sx, .24), (0, .2)], False, .036)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 elif ART == 'vier':     # IV mit Serifen (vierte Folie im Karussell des Agenten)
