@@ -441,6 +441,18 @@ elif ART.startswith('s_'):   # Story-Symbole des Agenten (symbole.MOTIVE), gleic
         punkt(0, 0, .04)
     elif M == 'ringe':
         linie(*kreis(-.13, 0, .25), d=.044); linie(*kreis(.13, 0, .25), d=.044)
+elif ART in ('buchstabe_a', 'buchstabe_b', 'buchstabe_c'):   # Umfrage A/B/C (Agent "Mitmachen"), Serifen wie I/II/III
+    h = .34
+    if ART == 'buchstabe_a':
+        linie([(-.24, -h), (0, h), (.24, -h)]); linie([(-.12, -.06), (.12, -.06)])
+        linie([(-.34, -h), (-.14, -h)]); linie([(.14, -h), (.34, -h)])
+    elif ART == 'buchstabe_b':
+        linie([(-.16, -h), (-.16, h)]); linie([(-.26, h), (-.16, h)]); linie([(-.26, -h), (-.16, -h)])
+        oben = [(-.16, h), (.04, h)] + [(.04 + .16 * math.cos(w), .17 + .17 * math.sin(w)) for w in (math.radians(90 - k * 9) for k in range(21))] + [(-.16, 0)]
+        unten = [(-.16, 0), (.06, 0)] + [(.06 + .17 * math.cos(w), -.17 + .17 * math.sin(w)) for w in (math.radians(90 - k * 9) for k in range(21))] + [(-.16, -h)]
+        linie(oben); linie(unten)
+    else:
+        linie(kreis(0, 0, .34, 45, 315)[0]); linie([(.24, .19), (.24, .3)]); linie([(.24, -.19), (.24, -.3)])
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 elif ART == 'vier':     # IV mit Serifen (vierte Folie im Karussell des Agenten)
