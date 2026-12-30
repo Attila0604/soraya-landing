@@ -240,6 +240,22 @@ elif ART == 'geschenk':  # Landing-FAQ: kostenlos (Geschenk mit Schleife)
     linie([(0, .2), (0, -.36)], False, .04)
     for sx in (-1, 1):
         linie([(0, .2), (.12 * sx, .36), (.24 * sx, .34), (.2 * sx, .24), (0, .2)], False, .036)
+elif ART == 'schnuppe':  # App Home: Was heute auf dich wirkt (Sternschnuppe)
+    cx, cy = .15, .15
+    p = []
+    for k in range(10):
+        w = math.pi / 2 - k * math.pi / 5
+        r = .25 if k % 2 == 0 else .105
+        p.append((cx + r * math.cos(w), cy + r * math.sin(w)))
+    linie(p, True, .046)
+    dx, dy = -math.cos(math.radians(45)), -math.sin(math.radians(45)); nx, ny = -dy, dx
+    for off, von, bis in ((-.085, .2, .5), (0, .22, .66), (.085, .2, .46)):
+        linie([(cx + von * dx + off * nx, cy + von * dy + off * ny), (cx + bis * dx + off * nx, cy + bis * dy + off * ny)], False, .036 if off else .042)
+elif ART == 'menschen':  # App Home: Deine Menschen (zwei Buesten)
+    for x, y, r, b in ((-.18, .16, .12, .23), (.18, .12, .11, .21)):
+        linie(*kreis(x, y, r))
+        mz = y - r - .05 - b
+        linie([(x + b * math.cos(math.radians(a)), mz + b * math.sin(math.radians(a))) for a in range(14, 167, 5)], False, .05)
 elif ART in ('eins', 'zwei', 'drei'):
     roemisch({'eins': 1, 'zwei': 2, 'drei': 3}[ART])
 elif ART == 'vier':     # IV mit Serifen (vierte Folie im Karussell des Agenten)
